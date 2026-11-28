@@ -15,6 +15,8 @@ Pages display in fullscreen without margins,
 with proper fixed layout support.
 KCC runs on Windows, macOS, and Linux.
 
+It has been in continuous development since 2012 and is code signed on both Windows and macOS.
+
 Supported input formats include JPG/PNG image files in folders, archives like CBZ/EPUB, or PDF.
 
 Supported output formats include MOBI/AZW3, EPUB, KEPUB, CBZ, PDF, and folders of images.
