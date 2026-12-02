@@ -1355,6 +1355,7 @@ class KCCGUI(QObject, KCC_ui.Ui_mainWindow):
                     pass  # C++ 对象已删除，跳过
 
     def showDialog(self, message, kind):
+        # TODO: translate inside showDialog, like addMessage
         if kind == 'error':
             QMessageBox.critical(MW, self.tr('KCC - Error'), message, QMessageBox.StandardButton.Ok)
         elif kind == 'question':

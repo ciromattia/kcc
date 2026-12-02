@@ -1794,8 +1794,8 @@ def _detectKindleGen(GUI=None):
                 versionCheck = line.split('V')[1].split(' ')[0]
                 if Version(versionCheck) < Version('2.9'):
                     if GUI:
-                        GUI.addMessage.emit('Your <a href="https://www.amazon.com/b?node=23496309011">KindleGen</a>'
-                                       ' is outdated! MOBI conversion might fail.', 'warning', False)
+                        GUI.showDialog('Your <a href="https://www.amazon.com/b?node=23496309011">KindleGen</a>'
+                                       ' is outdated! MOBI conversion might fail.', 'error')
                 break
         return True
     except (FileNotFoundError, CalledProcessError):
