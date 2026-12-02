@@ -65,6 +65,28 @@ from . import kindle
 from . import KCC_ui
 from . import KCC_ui_editor
 
+C2E_TRANSLATIONS = [
+    QCoreApplication.translate("KCCGUI", "Conversion interrupted."),
+    QCoreApplication.translate("KCCGUI", 'Source files are probably created by KCC. The second conversion will decrease quality.'),
+    QCoreApplication.translate("KCCGUI", "One of workers crashed. Maybe restart PC. Cause: %1 %2"),
+    QCoreApplication.translate("KCCGUI", "C2E: Source directory is empty."),
+    QCoreApplication.translate("KCCGUI", "mupdf_pdf_extract_page_image() function can be used only with single image pages."),
+    QCoreApplication.translate("KCCGUI", 'PDF input can also use legacy extract option if you have any problems'),
+    QCoreApplication.translate("KCCGUI", "Not enough disk space to perform conversion. Try Temp Directory option."),
+    QCoreApplication.translate("KCCGUI", "Failed to prepare a workspace."),
+    QCoreApplication.translate("KCCGUI", "Failed to extract images from PDF file."),
+    QCoreApplication.translate("KCCGUI", "Failed to extract images from PDF file. %1"),
+    QCoreApplication.translate("KCCGUI", "Failed to open source file/directory."),
+    QCoreApplication.translate("KCCGUI", 'Unsupported directory structure.'),
+    QCoreApplication.translate("KCCGUI", 'Pillow was compiled without JPG and/or PNG decoder.'),
+    QCoreApplication.translate("KCCGUI", 'Image file %1 is corrupted. Error: %2'),
+    QCoreApplication.translate("KCCGUI", 'More than 25% of images are smaller than target device resolution.'),
+    QCoreApplication.translate("KCCGUI", 'Consider enabling stretching or upscaling to improve readability.'),
+    QCoreApplication.translate("KCCGUI", 'MOBI/Send to Kindle not supported for non-Kindle profiles'),
+    QCoreApplication.translate("KCCGUI", 'Your <a href="https://www.amazon.com/b?node=23496309011">KindleGen</a>'
+                                       ' is outdated! MOBI conversion might fail.'),
+    QCoreApplication.translate("KCCGUI", 'Fusion requires at least 2 sources. Did you forget to uncheck fusion?'),
+]
 
 class QApplicationMessaging(QApplication):
     messageFromOtherInstance = Signal(bytes)
@@ -470,8 +492,9 @@ class WorkerThread(QThread):
                 currentJobs.append(job)
                 MW.addMessage.emit(i18n.tr_arg(QCoreApplication.translate('KCCGUI', 'Created fusion at %1'), currentJobs[0]), 'info', False)
             except Exception as e:
-                print('Fusion Failed. ' + str(e))
-                MW.addMessage.emit(i18n.tr_arg(QCoreApplication.translate('KCCGUI', 'Fusion Failed. %1'), str(e)), 'error', True)
+                translated_error = QCoreApplication.translate('KCCGUI', str(e))
+                print('Fusion Failed. ' + translated_error)
+                MW.addMessage.emit(i18n.tr_arg(QCoreApplication.translate('KCCGUI', 'Fusion Failed. %1'), translated_error), 'error', True)
 
         offset = 0
         if GUI.targetDirectory and os.path.isdir(GUI.targetDirectory):
@@ -522,7 +545,10 @@ class WorkerThread(QThread):
                 else:
                     GUI.progress.content = ''
                     self.errors = True
-                    MW.addMessage.emit(str(warn), 'warning', False)
+                    if len(warn.args) <= 1:
+                        MW.addMessage.emit(str(warn), 'warning', False)
+                    else:
+                        MW.addMessage.emit(str(warn.args[0]), 'warning', False, warn.args[1:])
                     MW.addMessage.emit(QT_TRANSLATE_NOOP('KCCGUI', 'Error during conversion! Please consult '
                                        '<a href="https://github.com/ciromattia/kcc/wiki/Error-messages">wiki</a> '
                                        'for more details.'), 'error', False)
@@ -1288,10 +1314,12 @@ class KCCGUI(QObject, KCC_ui.Ui_mainWindow):
         s.feed(html)
         return s.get_data()
 
-    def addMessage(self, message, icon, replace=False):
+    def addMessage(self, message, icon, replace=False, args=None):
         # message 为英文原文（QT_TRANSLATE_NOOP 返回）；内部翻译并保存原文供语言切换时重译。
         # 已翻译/动态文本经 self.tr() 查不到 key 会原样返回，因此同样安全。
         translated = self.tr(message)
+        if args:
+            translated = i18n.tr_arg(self.tr(message), args)
         if icon != '':
             icon = getattr(self.icons, icon)
             item = QListWidgetItem(icon, '   ' + self.stripTags(translated))
