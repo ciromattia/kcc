@@ -85,6 +85,7 @@ C2E_TRANSLATIONS = [
     QCoreApplication.translate("KCCGUI", 'MOBI/Send to Kindle not supported for non-Kindle profiles'),
     QCoreApplication.translate("KCCGUI", 'Your <a href="https://www.amazon.com/b?node=23496309011">KindleGen</a>'
                                        ' is outdated! MOBI conversion might fail.'),
+    # the rosetta string Dialog
     QCoreApplication.translate("KCCGUI", 'Fusion requires at least 2 sources. Did you forget to uncheck fusion?'),
 ]
 
@@ -493,8 +494,8 @@ class WorkerThread(QThread):
                 MW.addMessage.emit(i18n.tr_arg(QCoreApplication.translate('KCCGUI', 'Created fusion at %1'), currentJobs[0]), 'info', False)
             except Exception as e:
                 translated_error = QCoreApplication.translate('KCCGUI', str(e))
-                print('Fusion Failed. ' + translated_error)
-                MW.addMessage.emit(i18n.tr_arg(QCoreApplication.translate('KCCGUI', 'Fusion Failed. %1'), translated_error), 'error', True)
+                print(translated_error)
+                MW.addMessage.emit(translated_error, 'error', True)
 
         offset = 0
         if GUI.targetDirectory and os.path.isdir(GUI.targetDirectory):
