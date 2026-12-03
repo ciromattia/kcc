@@ -1805,8 +1805,9 @@ def _detectKindleGen(GUI=None):
         print(f"kindlegen: {str(e)}")
         print('Re-install or re-open Rosetta/Kindle Previewer/other Intel app?')
         if GUI:
-            error = f"kindlegen: {e}\n\n Re-install or re-open Rosetta/Kindle Previewer/other Intel app?"
-            GUI.showDialog(error, 'error')
+            GUI.showDialog("kindlegen: %1\n\n Re-install or re-open Rosetta/Kindle Previewer/other Intel app?",
+                           'error',
+                           args=[str(e)])
         return False
 
 def checkPre(source='KCC-'):

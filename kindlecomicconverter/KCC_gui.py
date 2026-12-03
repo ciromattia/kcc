@@ -85,7 +85,7 @@ C2E_TRANSLATIONS = [
     QCoreApplication.translate("KCCGUI", 'MOBI/Send to Kindle not supported for non-Kindle profiles'),
     QCoreApplication.translate("KCCGUI", 'Your <a href="https://www.amazon.com/b?node=23496309011">KindleGen</a>'
                                        ' is outdated! MOBI conversion might fail.'),
-    # the rosetta string Dialog
+    QCoreApplication.translate("KCCGUI", "kindlegen: %1\n\n Re-install or re-open Rosetta/Kindle Previewer/other Intel app?"),
     QCoreApplication.translate("KCCGUI", 'Fusion requires at least 2 sources. Did you forget to uncheck fusion?'),
 ]
 
@@ -558,8 +558,9 @@ class WorkerThread(QThread):
                 GUI.progress.content = ''
                 self.errors = True
                 _, _, traceback = sys.exc_info()
-                MW.showDialog.emit(i18n.tr_arg(QCoreApplication.translate('KCCGUI', "Error during conversion %1:\n\n%2\n\nTraceback:\n%3"),
-                                   jobargv[-1], str(err), sanitizeTrace(traceback)), 'error')
+                MW.showDialog.emit(QT_TRANSLATE_NOOP('KCCGUI', "Error during conversion %1:\n\n%2\n\nTraceback:\n%3"),
+                                   'error',
+                                   args=[jobargv[-1], str(err), sanitizeTrace(traceback)])
                 MW.addMessage.emit(QT_TRANSLATE_NOOP('KCCGUI', 'Error during conversion! Please consult '
                                    '<a href="https://github.com/ciromattia/kcc/wiki/Error-messages">wiki</a> '
                                    'for more details.'), 'error', False)
@@ -656,7 +657,9 @@ class WorkerThread(QThread):
                         MW.addMessage.emit(self.kindlegenErrorCode[1], 'error', False)
                         MW.addTrayMessage.emit(QCoreApplication.translate('KCCGUI', 'KindleGen failed to create MOBI!'), 'Critical')
                         if self.kindlegenErrorCode[0] == 1 and self.kindlegenErrorCode[1] != '':
-                            MW.showDialog.emit(QCoreApplication.translate('KCCGUI', "KindleGen error:\n\n") + self.kindlegenErrorCode[1], 'error')
+                            MW.showDialog.emit(QT_TRANSLATE_NOOP('KCCGUI', "KindleGen error:\n\n%1"),
+                                               'error',
+                                               args=[str(self.kindlegenErrorCode[1])])
                         if self.kindlegenErrorCode[0] == 23026:
                             MW.addMessage.emit(QT_TRANSLATE_NOOP('KCCGUI', 'Created EPUB file was too big. Weird file structure?'), 'error', False)
                             MW.addMessage.emit(i18n.tr_arg(QCoreApplication.translate('KCCGUI', 'EPUB file: %1MB. Supported size: ~350MB.'), str(epubSize)),
@@ -873,7 +876,7 @@ class KCCGUI(QObject, KCC_ui.Ui_mainWindow):
                     if files:
                         self.lastPath = os.path.abspath(os.path.join(files[0], os.pardir))
                 else:
-                    self.showDialog(self.tr("Editor is disabled due to a lack of 7z."), 'error')
+                    self.showDialog(QT_TRANSLATE_NOOP('KCCGUI', "Editor is disabled due to a lack of 7z."), 'error')
                     self.addMessage(QT_TRANSLATE_NOOP('KCCGUI', '<a href="https://github.com/ciromattia/kcc#7-zip">Install 7z (link)</a>'
                                             ' to enable metadata editing.'), 'warning')
         else:
@@ -884,8 +887,9 @@ class KCCGUI(QObject, KCC_ui.Ui_mainWindow):
                 self.editor.loadData(files)
             except Exception as err:
                 _, _, traceback = sys.exc_info()
-                self.showDialog(i18n.tr_arg(self.tr("Failed to parse metadata!\n\n%1\n\nTraceback:\n%2"),
-                                str(err), sanitizeTrace(traceback)), 'error')
+                self.showDialog(QT_TRANSLATE_NOOP('KCCGUI', "Failed to parse metadata!\n\n%1\n\nTraceback:\n%2"),
+                                'error',
+                                args=[str(err), sanitizeTrace(traceback)])
             else:
                 self.editor.ui.exec_()
 
@@ -1320,7 +1324,7 @@ class KCCGUI(QObject, KCC_ui.Ui_mainWindow):
         # 已翻译/动态文本经 self.tr() 查不到 key 会原样返回，因此同样安全。
         translated = self.tr(message)
         if args:
-            translated = i18n.tr_arg(self.tr(message), args)
+            translated = i18n.tr_arg(translated, args)
         if icon != '':
             icon = getattr(self.icons, icon)
             item = QListWidgetItem(icon, '   ' + self.stripTags(translated))
@@ -1355,8 +1359,10 @@ class KCCGUI(QObject, KCC_ui.Ui_mainWindow):
                 except RuntimeError:
                     pass  # C++ 对象已删除，跳过
 
-    def showDialog(self, message, kind):
-        # TODO: translate inside showDialog, like addMessage
+    def showDialog(self, message, kind, args=None):
+        message = self.tr(message)
+        if args:
+            message = i18n.tr_arg(message, args)
         if kind == 'error':
             QMessageBox.critical(MW, self.tr('KCC - Error'), message, QMessageBox.StandardButton.Ok)
         elif kind == 'question':
@@ -2145,8 +2151,9 @@ class KCCGUI_MetaEditor(QObject, KCC_ui_editor.Ui_editorDialog):
 
             if errors:
                 more = i18n.tr_arg(self.tr("\n...and %1 more"), len(errors) - 10) if len(errors) > 10 else ''
-                GUI.showDialog(i18n.tr_arg(self.tr("Some files failed to save:\n\n%1%2"),
-                                           "\n".join(errors[:10]), more), 'error')
+                GUI.showDialog(QT_TRANSLATE_NOOP('KCCGUI', "Some files failed to save:\n\n%1%2"),
+                               'error',
+                               args=["\n".join(errors[:10]), more])
                 self.statusLabel.setText(self.tr('Errors occurred.'))
             else:
                 self.statusLabel.setText(i18n.tr_arg(self.tr('Successfully updated %1 files.'), total))
@@ -2172,8 +2179,9 @@ class KCCGUI_MetaEditor(QObject, KCC_ui_editor.Ui_editorDialog):
                     self.parser.saveXML()
                 except Exception as err:
                     _, _, traceback = sys.exc_info()
-                    GUI.showDialog(i18n.tr_arg(self.tr("Failed to save metadata!\n\n%1\n\nTraceback:\n%2"),
-                                   str(err), sanitizeTrace(traceback)), 'error')
+                    GUI.showDialog(QT_TRANSLATE_NOOP('KCCGUI', "Failed to save metadata!\n\n%1\n\nTraceback:\n%2"),
+                                   'error',
+                                   args=[str(err), sanitizeTrace(traceback)])
                 self.ui.close()
 
     def cleanData(self, s):
