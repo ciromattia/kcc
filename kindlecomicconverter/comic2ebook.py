@@ -62,7 +62,6 @@ from . import pdfjpgextract
 from . import dualmetafix
 from . import metadata
 from . import kindle
-from . import i18n
 from . import __version__
 
 
