@@ -49,5 +49,6 @@ def tr_arg(translated_str, *args):
     """
     result = translated_str
     for i, arg in enumerate(args, 1):
-        result = result.replace(f'%{i}', str(arg))
+        if arg is not None and arg != '':
+            result = result.replace(f'%{i}', str(arg))
     return result
