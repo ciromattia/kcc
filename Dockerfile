@@ -16,12 +16,12 @@ RUN \
     pip install --upgrade pip
 
 # Install Python dependencies using virtual environment
-COPY requirements-cli.txt .
+COPY requirements-docker.txt .
 
 RUN \
     set -x && \
     . /opt/venv/bin/activate && \
-    pip install --no-cache-dir -r requirements-cli.txt
+    pip install --no-cache-dir -r requirements-docker.txt
 
 # STAGE 2: FINAL
 # Clean, small and secure image with only runtime dependencies

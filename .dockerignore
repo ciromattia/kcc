@@ -18,7 +18,7 @@ __pycache__/
 
 *.md
 *.txt
-!requirements-cli.txt
+!requirements-docker.txt
 MANIFEST.in
 
 *.yml
