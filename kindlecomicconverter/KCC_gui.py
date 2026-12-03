@@ -1903,6 +1903,8 @@ class KCCGUI(QObject, KCC_ui.Ui_mainWindow):
         MW.progressBarTick.connect(self.updateProgressbar)
         MW.modeConvert.connect(self.modeConvert)
         MW.addMessage.connect(self.addMessage)
+        MW.addMessage1.connect(self.addMessage)
+        MW.addMessage2.connect(self.addMessage)
         MW.showDialog.connect(self.showDialog)
         MW.showDialog1.connect(self.showDialog)
         MW.showDialog2.connect(self.showDialog)
