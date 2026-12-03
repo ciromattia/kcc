@@ -1,0 +1,9 @@
+Pillow>=11.3.0
+psutil
+python-slugify
+packaging
+mozjpeg-lossless-optimization
+natsort
+numpy
+pymupdf-lite
+pillow-jxl-plugin

@@ -1,6 +1,6 @@
 # STAGE 1: BUILDER
 # Contains all build tools and dev dependencies, will be discarded
-FROM python:3.13-slim-bullseye AS builder
+FROM python:3.14-slim AS builder
 
 # Install system dependencies
 RUN set -x && \
@@ -15,30 +15,17 @@ RUN \
     . /opt/venv/bin/activate && \
     pip install --upgrade pip
 
-# Install numpy first, as it is unlikely to change and takes too long to compile
-RUN \
-    set -x && \
-    . /opt/venv/bin/activate && \
-    pip install --no-cache-dir numpy==2.3.4
-
-# Install PyMuPDF separately, as it is likely to change but still takes too long to compile
-RUN \
-    set -x && \
-    . /opt/venv/bin/activate && \
-    pip install --no-cache-dir PyMuPDF==1.26.6
-
 # Install Python dependencies using virtual environment
-COPY requirements-docker.txt .
+COPY requirements-cli.txt .
 
 RUN \
     set -x && \
     . /opt/venv/bin/activate && \
-    pip install "pip @ https://files.pythonhosted.org/packages/3f/06/3e4420302363fbb71be3c7f35ce042f54bfca330e3e66b3a2e3c4cca579f/pip-26.2.2-py3-none-any.whl#sha256=fd7f4dfa8190e014013b9f08f3e973f4e4c26ffd179a204895533a7254813a70" && \
-    pip install --no-cache-dir -r requirements-docker.txt
+    pip install --no-cache-dir -r requirements-cli.txt
 
 # STAGE 2: FINAL
 # Clean, small and secure image with only runtime dependencies
-FROM python:3.13-slim-bullseye
+FROM python:3.14-slim
 
 # Install runtime dependencies only
 RUN \
