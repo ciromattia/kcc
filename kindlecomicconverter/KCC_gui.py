@@ -572,10 +572,15 @@ class WorkerThread(QThread):
                 GUI.progress.content = ''
                 self.errors = True
                 _, _, traceback = sys.exc_info()
+                if len(err.args) <= 1:
+                    translated_error = QCoreApplication.translate('KCCGUI', str(err))
+                else:
+                    translated_error = QCoreApplication.translate('KCCGUI', str(err.args[0]))
+                    translated_error = i18n.tr_arg(translated_error, *err.args[1:])
                 MW.showDialog3.emit(QT_TRANSLATE_NOOP('KCCGUI', "Error during conversion %1:\n\n%2\n\nTraceback:\n%3"),
                                     'error',
                                     jobargv[-1],
-                                    str(err),
+                                    translated_error,
                                     sanitizeTrace(traceback))
                 MW.addMessage.emit(QT_TRANSLATE_NOOP('KCCGUI', 'Error during conversion! Please consult '
                                    '<a href="https://github.com/ciromattia/kcc/wiki/Error-messages">wiki</a> '
