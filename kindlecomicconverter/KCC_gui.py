@@ -140,7 +140,7 @@ class QMainWindowKCC(QMainWindow):
     modeConvert = Signal(int)
     addMessage = Signal(str, str, bool)
     addTrayMessage = Signal(str, str)
-    showDialog = Signal(str, str)
+    showDialog = Signal(str, str, str, str, str)
     hideProgressBar = Signal()
     forceShutdown = Signal()
 
@@ -560,7 +560,7 @@ class WorkerThread(QThread):
                 _, _, traceback = sys.exc_info()
                 MW.showDialog.emit(QT_TRANSLATE_NOOP('KCCGUI', "Error during conversion %1:\n\n%2\n\nTraceback:\n%3"),
                                    'error',
-                                   args=[jobargv[-1], str(err), sanitizeTrace(traceback)])
+                                   jobargv[-1], str(err), sanitizeTrace(traceback))
                 MW.addMessage.emit(QT_TRANSLATE_NOOP('KCCGUI', 'Error during conversion! Please consult '
                                    '<a href="https://github.com/ciromattia/kcc/wiki/Error-messages">wiki</a> '
                                    'for more details.'), 'error', False)
@@ -659,7 +659,7 @@ class WorkerThread(QThread):
                         if self.kindlegenErrorCode[0] == 1 and self.kindlegenErrorCode[1] != '':
                             MW.showDialog.emit(QT_TRANSLATE_NOOP('KCCGUI', "KindleGen error:\n\n%1"),
                                                'error',
-                                               args=[str(self.kindlegenErrorCode[1])])
+                                               str(self.kindlegenErrorCode[1], '', ''))
                         if self.kindlegenErrorCode[0] == 23026:
                             MW.addMessage.emit(QT_TRANSLATE_NOOP('KCCGUI', 'Created EPUB file was too big. Weird file structure?'), 'error', False)
                             MW.addMessage.emit(i18n.tr_arg(QCoreApplication.translate('KCCGUI', 'EPUB file: %1MB. Supported size: ~350MB.'), str(epubSize)),
@@ -889,7 +889,7 @@ class KCCGUI(QObject, KCC_ui.Ui_mainWindow):
                 _, _, traceback = sys.exc_info()
                 self.showDialog(QT_TRANSLATE_NOOP('KCCGUI', "Failed to parse metadata!\n\n%1\n\nTraceback:\n%2"),
                                 'error',
-                                args=[str(err), sanitizeTrace(traceback)])
+                                *[str(err), sanitizeTrace(traceback)])
             else:
                 self.editor.ui.exec_()
 
@@ -1359,10 +1359,10 @@ class KCCGUI(QObject, KCC_ui.Ui_mainWindow):
                 except RuntimeError:
                     pass  # C++ 对象已删除，跳过
 
-    def showDialog(self, message, kind, args=None):
+    def showDialog(self, message, kind, arg1=None, arg2=None, arg3=None):
         message = self.tr(message)
-        if args:
-            message = i18n.tr_arg(message, args)
+        if arg1:
+            message = i18n.tr_arg(message, arg1, arg2, arg3)
         if kind == 'error':
             QMessageBox.critical(MW, self.tr('KCC - Error'), message, QMessageBox.StandardButton.Ok)
         elif kind == 'question':
@@ -2153,7 +2153,7 @@ class KCCGUI_MetaEditor(QObject, KCC_ui_editor.Ui_editorDialog):
                 more = i18n.tr_arg(self.tr("\n...and %1 more"), len(errors) - 10) if len(errors) > 10 else ''
                 GUI.showDialog(QT_TRANSLATE_NOOP('KCCGUI', "Some files failed to save:\n\n%1%2"),
                                'error',
-                               args=["\n".join(errors[:10]), more])
+                               *["\n".join(errors[:10]), more])
                 self.statusLabel.setText(self.tr('Errors occurred.'))
             else:
                 self.statusLabel.setText(i18n.tr_arg(self.tr('Successfully updated %1 files.'), total))
@@ -2181,7 +2181,7 @@ class KCCGUI_MetaEditor(QObject, KCC_ui_editor.Ui_editorDialog):
                     _, _, traceback = sys.exc_info()
                     GUI.showDialog(QT_TRANSLATE_NOOP('KCCGUI', "Failed to save metadata!\n\n%1\n\nTraceback:\n%2"),
                                    'error',
-                                   args=[str(err), sanitizeTrace(traceback)])
+                                   *[str(err), sanitizeTrace(traceback)])
                 self.ui.close()
 
     def cleanData(self, s):
