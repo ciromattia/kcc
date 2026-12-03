@@ -495,7 +495,7 @@ class WorkerThread(QThread):
             except Exception as e:
                 translated_error = QCoreApplication.translate('KCCGUI', str(e))
                 print(translated_error)
-                MW.addMessage.emit(translated_error, 'error', True)
+                MW.addMessage.emit(str(e), 'error', True)
 
         offset = 0
         if GUI.targetDirectory and os.path.isdir(GUI.targetDirectory):
