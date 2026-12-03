@@ -4,7 +4,7 @@
 <context>
     <name>KCCGUI</name>
     <message>
-        <location filename="../kindlecomicconverter/KCC_gui.py" line="661"/>
+        <location filename="../kindlecomicconverter/KCC_gui.py" line="681"/>
         <source>KindleGen error:
 
 %1</source>
@@ -13,53 +13,53 @@
 %1</translation>
     </message>
     <message>
-        <location filename="../kindlecomicconverter/KCC_gui.py" line="705"/>
+        <location filename="../kindlecomicconverter/KCC_gui.py" line="727"/>
         <source>Select default output folder</source>
         <translation>기본 출력 폴더 선택</translation>
     </message>
     <message>
-        <location filename="../kindlecomicconverter/KCC_gui.py" line="717"/>
+        <location filename="../kindlecomicconverter/KCC_gui.py" line="739"/>
         <source>Cannot select Kindle as output directory</source>
         <translation>Kindle을 출력 디렉터리로 선택할 수 없습니다</translation>
     </message>
     <message>
-        <location filename="../kindlecomicconverter/KCC_gui.py" line="721"/>
+        <location filename="../kindlecomicconverter/KCC_gui.py" line="743"/>
         <source>Select output directory</source>
         <translation>출력 디렉터리 선택</translation>
     </message>
     <message>
-        <location filename="../kindlecomicconverter/KCC_gui.py" line="737"/>
-        <location filename="../kindlecomicconverter/KCC_gui.py" line="740"/>
+        <location filename="../kindlecomicconverter/KCC_gui.py" line="759"/>
+        <location filename="../kindlecomicconverter/KCC_gui.py" line="762"/>
         <source>Select file</source>
         <translation>파일 선택</translation>
     </message>
     <message>
-        <location filename="../kindlecomicconverter/KCC_gui.py" line="753"/>
+        <location filename="../kindlecomicconverter/KCC_gui.py" line="775"/>
         <source>Select input folder(s)</source>
         <translation>입력 폴더 선택</translation>
     </message>
     <message>
-        <location filename="../kindlecomicconverter/KCC_gui.py" line="854"/>
+        <location filename="../kindlecomicconverter/KCC_gui.py" line="876"/>
         <source>Select volume directories</source>
         <translation>볼륨 디렉터리 선택</translation>
     </message>
     <message>
-        <location filename="../kindlecomicconverter/KCC_gui.py" line="874"/>
+        <location filename="../kindlecomicconverter/KCC_gui.py" line="896"/>
         <source>Select file(s)</source>
         <translation>파일 선택</translation>
     </message>
     <message>
-        <location filename="../kindlecomicconverter/KCC_gui.py" line="880"/>
+        <location filename="../kindlecomicconverter/KCC_gui.py" line="902"/>
         <source>Editor is disabled due to a lack of 7z.</source>
         <translation>7z가 없어서 편집기가 비활성화되었습니다.</translation>
     </message>
     <message>
-        <location filename="../kindlecomicconverter/KCC_gui.py" line="881"/>
+        <location filename="../kindlecomicconverter/KCC_gui.py" line="903"/>
         <source>&lt;a href=&quot;https://github.com/ciromattia/kcc#7-zip&quot;&gt;Install 7z (link)&lt;/a&gt; to enable metadata editing.</source>
         <translation>&lt;a href=&quot;https://github.com/ciromattia/kcc#7-zip&quot;&gt;7z 설치(링크)&lt;/a&gt;하여 메타데이터 편집을 활성화하세요.</translation>
     </message>
     <message>
-        <location filename="../kindlecomicconverter/KCC_gui.py" line="891"/>
+        <location filename="../kindlecomicconverter/KCC_gui.py" line="913"/>
         <source>Failed to parse metadata!
 
 %1
@@ -74,175 +74,175 @@ Traceback:
 %2</translation>
     </message>
     <message>
-        <location filename="../kindlecomicconverter/KCC_gui.py" line="1043"/>
-        <location filename="../kindlecomicconverter/KCC_gui.py" line="1207"/>
+        <location filename="../kindlecomicconverter/KCC_gui.py" line="1066"/>
+        <location filename="../kindlecomicconverter/KCC_gui.py" line="1230"/>
         <source>Convert</source>
         <translation>변환</translation>
     </message>
     <message>
-        <location filename="../kindlecomicconverter/KCC_gui.py" line="1051"/>
-        <location filename="../kindlecomicconverter/KCC_gui.py" line="1205"/>
+        <location filename="../kindlecomicconverter/KCC_gui.py" line="1074"/>
+        <location filename="../kindlecomicconverter/KCC_gui.py" line="1228"/>
         <source>Abort</source>
         <translation>중단</translation>
     </message>
     <message>
-        <location filename="../kindlecomicconverter/KCC_gui.py" line="1082"/>
+        <location filename="../kindlecomicconverter/KCC_gui.py" line="1105"/>
         <source>You can choose a taller device profile to get taller cuts in webtoon mode.</source>
         <translation>웹툰 모드에서 더 세로로 잘라내려면 더 높은 기기 프로필을 선택하세요.</translation>
     </message>
     <message>
-        <location filename="../kindlecomicconverter/KCC_gui.py" line="1083"/>
+        <location filename="../kindlecomicconverter/KCC_gui.py" line="1106"/>
         <source>Try reading webtoon panels side by side in landscape!</source>
         <translation>가로 모드에서 웹툰 패널을 나란히 읽어보세요!</translation>
     </message>
     <message>
-        <location filename="../kindlecomicconverter/KCC_gui.py" line="1122"/>
+        <location filename="../kindlecomicconverter/KCC_gui.py" line="1145"/>
         <source>This option is intended for older Kindle models.</source>
         <translation>이 옵션은 구형 Kindle 모델용입니다.</translation>
     </message>
     <message>
-        <location filename="../kindlecomicconverter/KCC_gui.py" line="1123"/>
+        <location filename="../kindlecomicconverter/KCC_gui.py" line="1146"/>
         <source>On this device, there will be conversion speed and quality issues.</source>
         <translation>이 기기에서는 변환 속도와 품질에 문제가 발생합니다.</translation>
     </message>
     <message>
-        <location filename="../kindlecomicconverter/KCC_gui.py" line="1124"/>
+        <location filename="../kindlecomicconverter/KCC_gui.py" line="1147"/>
         <source>Use the Kindle Scribe profile if you want higher resolution when zooming.</source>
         <translation>확대 시 더 높은 해상도를 원하면 Kindle Scribe 프로필을 사용하세요.</translation>
     </message>
     <message>
-        <location filename="../kindlecomicconverter/KCC_gui.py" line="1138"/>
+        <location filename="../kindlecomicconverter/KCC_gui.py" line="1161"/>
         <source>Scribe PNG MOBI/EPUB has a lot of problems like blank pages/sections. Use JPG instead.</source>
         <translation>Scribe PNG MOBI/EPUB에는 빈 페이지/섹션 등 많은 문제가 있습니다. 대신 JPG를 사용하세요.</translation>
     </message>
     <message>
-        <location filename="../kindlecomicconverter/KCC_gui.py" line="1186"/>
-        <location filename="../kindlecomicconverter/KCC_gui.py" line="1210"/>
+        <location filename="../kindlecomicconverter/KCC_gui.py" line="1209"/>
+        <location filename="../kindlecomicconverter/KCC_gui.py" line="1233"/>
         <source>Gamma: Auto</source>
         <translation>감마: 자동</translation>
     </message>
     <message>
-        <location filename="../kindlecomicconverter/KCC_gui.py" line="1188"/>
-        <location filename="../kindlecomicconverter/KCC_gui.py" line="1212"/>
+        <location filename="../kindlecomicconverter/KCC_gui.py" line="1211"/>
+        <location filename="../kindlecomicconverter/KCC_gui.py" line="1235"/>
         <source>Gamma: %1</source>
         <translation>감마: %1</translation>
     </message>
     <message>
-        <location filename="../kindlecomicconverter/KCC_gui.py" line="1195"/>
-        <location filename="../kindlecomicconverter/KCC_gui.py" line="1213"/>
+        <location filename="../kindlecomicconverter/KCC_gui.py" line="1218"/>
+        <location filename="../kindlecomicconverter/KCC_gui.py" line="1236"/>
         <source>Cropping Power: %1</source>
         <translation>자르기 강도: %1</translation>
     </message>
     <message>
-        <location filename="../kindlecomicconverter/KCC_gui.py" line="1202"/>
-        <location filename="../kindlecomicconverter/KCC_gui.py" line="1956"/>
+        <location filename="../kindlecomicconverter/KCC_gui.py" line="1225"/>
+        <location filename="../kindlecomicconverter/KCC_gui.py" line="1984"/>
         <source>Kindle Comic Converter %1</source>
         <translation>Kindle 만화 변환기 %1</translation>
     </message>
     <message>
-        <location filename="../kindlecomicconverter/KCC_gui.py" line="1215"/>
-        <location filename="../kindlecomicconverter/KCC_gui.py" line="1837"/>
+        <location filename="../kindlecomicconverter/KCC_gui.py" line="1238"/>
+        <location filename="../kindlecomicconverter/KCC_gui.py" line="1860"/>
         <source>Switch language / 切换语言 / 言語 / 언어</source>
         <translation>언어 전환 / Switch language / 切换语言 / 言語</translation>
     </message>
     <message>
-        <location filename="../kindlecomicconverter/KCC_gui.py" line="1277"/>
+        <location filename="../kindlecomicconverter/KCC_gui.py" line="1300"/>
         <source>Colorsoft MOBI/EPUB can have blank pages. Just go back a few pages, exit, and reenter book.</source>
         <translation>Colorsoft MOBI/EPUB에서 빈 페이지가 나타날 수 있습니다. 몇 페이지 뒤로 가서 종료한 다음 책을 다시 열어보세요.</translation>
     </message>
     <message>
-        <location filename="../kindlecomicconverter/KCC_gui.py" line="1286"/>
+        <location filename="../kindlecomicconverter/KCC_gui.py" line="1309"/>
         <source>&lt;a href=&quot;https://github.com/ciromattia/kcc/wiki/NonKindle-devices&quot;&gt;List of supported Non-Kindle devices.&lt;/a&gt;</source>
         <translation>&lt;a href=&quot;https://github.com/ciromattia/kcc/wiki/NonKindle-devices&quot;&gt;지원되는 비-Kindle 기기 목록.&lt;/a&gt;</translation>
     </message>
     <message>
-        <location filename="../kindlecomicconverter/KCC_gui.py" line="1311"/>
+        <location filename="../kindlecomicconverter/KCC_gui.py" line="1334"/>
         <source>Partially check W/B Margins if you don&apos;t want KCC to extend the image margins.</source>
         <translation>KCC가 이미지 여백을 확장하지 않기를 원하면 W/B 여백을 부분적으로 체크하세요.</translation>
     </message>
     <message>
-        <location filename="../kindlecomicconverter/KCC_gui.py" line="1368"/>
+        <location filename="../kindlecomicconverter/KCC_gui.py" line="1391"/>
         <source>KCC - Error</source>
         <translation>KCC - 오류</translation>
     </message>
     <message>
-        <location filename="../kindlecomicconverter/KCC_gui.py" line="1370"/>
+        <location filename="../kindlecomicconverter/KCC_gui.py" line="1393"/>
         <source>KCC - Question</source>
         <translation>KCC - 질문</translation>
     </message>
     <message>
-        <location filename="../kindlecomicconverter/KCC_gui.py" line="1392"/>
-        <location filename="../kindlecomicconverter/KCC_gui.py" line="1442"/>
+        <location filename="../kindlecomicconverter/KCC_gui.py" line="1415"/>
+        <location filename="../kindlecomicconverter/KCC_gui.py" line="1465"/>
         <source>The process will be interrupted. Please wait.</source>
         <translation>프로세스가 중단됩니다. 잠시 기다려 주세요.</translation>
     </message>
     <message>
-        <location filename="../kindlecomicconverter/KCC_gui.py" line="1416"/>
+        <location filename="../kindlecomicconverter/KCC_gui.py" line="1439"/>
         <source>No files selected! Please choose files to convert.</source>
         <translation>선택된 파일이 없습니다! 변환할 파일을 선택하세요.</translation>
     </message>
     <message>
-        <location filename="../kindlecomicconverter/KCC_gui.py" line="1421"/>
+        <location filename="../kindlecomicconverter/KCC_gui.py" line="1444"/>
         <source>Target resolution is not set!</source>
         <translation>대상 해상도가 설정되지 않았습니다!</translation>
     </message>
     <message>
-        <location filename="../kindlecomicconverter/KCC_gui.py" line="1435"/>
+        <location filename="../kindlecomicconverter/KCC_gui.py" line="1458"/>
         <source>&lt;a href=&quot;https://github.com/ciromattia/kcc#kindlegen&quot;&gt;&lt;b&gt;Install KindleGen (link)&lt;/b&gt;&lt;/a&gt; to enable MOBI conversion for Kindles!</source>
         <translation>&lt;a href=&quot;https://github.com/ciromattia/kcc#kindlegen&quot;&gt;&lt;b&gt;KindleGen 설치(링크)&lt;/b&gt;&lt;/a&gt;하여 Kindle용 MOBI 변환을 활성화하세요!</translation>
     </message>
     <message>
-        <location filename="../kindlecomicconverter/KCC_gui.py" line="1534"/>
+        <location filename="../kindlecomicconverter/KCC_gui.py" line="1557"/>
         <source>Unsupported file type for %1</source>
         <translation>%1에 대해 지원되지 않는 파일 형식입니다</translation>
     </message>
     <message>
-        <location filename="../kindlecomicconverter/KCC_gui.py" line="1812"/>
+        <location filename="../kindlecomicconverter/KCC_gui.py" line="1835"/>
         <source>README</source>
         <translation>README</translation>
     </message>
     <message>
-        <location filename="../kindlecomicconverter/KCC_gui.py" line="1813"/>
+        <location filename="../kindlecomicconverter/KCC_gui.py" line="1836"/>
         <source>FAQ</source>
         <translation>FAQ</translation>
     </message>
     <message>
-        <location filename="../kindlecomicconverter/KCC_gui.py" line="1814"/>
+        <location filename="../kindlecomicconverter/KCC_gui.py" line="1837"/>
         <source>WIKI</source>
         <translation>위키</translation>
     </message>
     <message>
-        <location filename="../kindlecomicconverter/KCC_gui.py" line="1815"/>
+        <location filename="../kindlecomicconverter/KCC_gui.py" line="1838"/>
         <source>YOUTUBE</source>
         <translation>YouTube</translation>
     </message>
     <message>
-        <location filename="../kindlecomicconverter/KCC_gui.py" line="1816"/>
+        <location filename="../kindlecomicconverter/KCC_gui.py" line="1839"/>
         <source>TUTORIAL</source>
         <translation>튜토리얼</translation>
     </message>
     <message>
-        <location filename="../kindlecomicconverter/KCC_gui.py" line="1817"/>
+        <location filename="../kindlecomicconverter/KCC_gui.py" line="1840"/>
         <source>EMAIL</source>
         <translation>이메일</translation>
     </message>
     <message>
-        <location filename="../kindlecomicconverter/KCC_gui.py" line="1818"/>
+        <location filename="../kindlecomicconverter/KCC_gui.py" line="1841"/>
         <source>DONATE</source>
         <translation>기부</translation>
     </message>
     <message>
-        <location filename="../kindlecomicconverter/KCC_gui.py" line="1819"/>
+        <location filename="../kindlecomicconverter/KCC_gui.py" line="1842"/>
         <source>FORUM</source>
         <translation>포럼</translation>
     </message>
     <message>
-        <location filename="../kindlecomicconverter/KCC_gui.py" line="1820"/>
+        <location filename="../kindlecomicconverter/KCC_gui.py" line="1843"/>
         <source>DISCORD</source>
         <translation>Discord</translation>
     </message>
     <message>
-        <location filename="../kindlecomicconverter/KCC_gui.py" line="2155"/>
+        <location filename="../kindlecomicconverter/KCC_gui.py" line="2183"/>
         <source>Some files failed to save:
 
 %1%2</source>
@@ -251,7 +251,7 @@ Traceback:
 %1%2</translation>
     </message>
     <message>
-        <location filename="../kindlecomicconverter/KCC_gui.py" line="2183"/>
+        <location filename="../kindlecomicconverter/KCC_gui.py" line="2212"/>
         <source>Failed to save metadata!
 
 %1
@@ -266,7 +266,7 @@ Traceback:
 %2</translation>
     </message>
     <message>
-        <location filename="../kindlecomicconverter/KCC_gui.py" line="1221"/>
+        <location filename="../kindlecomicconverter/KCC_gui.py" line="1244"/>
         <source>&lt;b&gt;Tip:&lt;/b&gt; Hover mouse over options/buttons to see explanations. Boxes can be partially/fully checked.</source>
         <translation>&lt;b&gt;팁:&lt;/b&gt; 옵션/버튼 위에 마우스를 올리면 설명이 표시됩니다. 체크박스는 부분적 또는 완전히 체크할 수 있습니다.</translation>
     </message>
@@ -276,17 +276,17 @@ Traceback:
         <translation>워커 중 하나가 충돌했습니다. PC를 다시 시작해야 할 수 있습니다. 원인: %1 %2</translation>
     </message>
     <message>
-        <location filename="../kindlecomicconverter/KCC_gui.py" line="463"/>
+        <location filename="../kindlecomicconverter/KCC_gui.py" line="468"/>
         <source>&lt;b&gt;Conversion interrupted.&lt;/b&gt;</source>
         <translation>&lt;b&gt;변환이 중단되었습니다.&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="../kindlecomicconverter/KCC_gui.py" line="483"/>
+        <location filename="../kindlecomicconverter/KCC_gui.py" line="488"/>
         <source>Attempting file fusion</source>
         <translation>파일 병합 시도 중</translation>
     </message>
     <message>
-        <location filename="../kindlecomicconverter/KCC_gui.py" line="494"/>
+        <location filename="../kindlecomicconverter/KCC_gui.py" line="499"/>
         <source>Created fusion at %1</source>
         <translation>%1에 병합 파일을 만들었습니다</translation>
     </message>
@@ -301,48 +301,48 @@ Did you forget to check fusion?</source>
 병합을 체크하는 것을 잊으셨나요?</translation>
     </message>
     <message>
-        <location filename="../kindlecomicconverter/KCC_gui.py" line="519"/>
+        <location filename="../kindlecomicconverter/KCC_gui.py" line="527"/>
         <source>&lt;b&gt;%1Source:&lt;/b&gt; %2</source>
         <translation>&lt;b&gt;%1소스:&lt;/b&gt; %2</translation>
     </message>
     <message>
-        <location filename="../kindlecomicconverter/KCC_gui.py" line="521"/>
-        <location filename="../kindlecomicconverter/KCC_gui.py" line="522"/>
+        <location filename="../kindlecomicconverter/KCC_gui.py" line="533"/>
+        <location filename="../kindlecomicconverter/KCC_gui.py" line="534"/>
         <source>Creating CBZ files</source>
         <translation>CBZ 파일 생성 중</translation>
     </message>
     <message>
-        <location filename="../kindlecomicconverter/KCC_gui.py" line="524"/>
-        <location filename="../kindlecomicconverter/KCC_gui.py" line="525"/>
+        <location filename="../kindlecomicconverter/KCC_gui.py" line="536"/>
+        <location filename="../kindlecomicconverter/KCC_gui.py" line="537"/>
         <source>Creating folders</source>
         <translation>폴더 생성 중</translation>
     </message>
     <message>
-        <location filename="../kindlecomicconverter/KCC_gui.py" line="527"/>
-        <location filename="../kindlecomicconverter/KCC_gui.py" line="528"/>
+        <location filename="../kindlecomicconverter/KCC_gui.py" line="539"/>
+        <location filename="../kindlecomicconverter/KCC_gui.py" line="540"/>
         <source>Creating PDF files</source>
         <translation>PDF 파일 생성 중</translation>
     </message>
     <message>
-        <location filename="../kindlecomicconverter/KCC_gui.py" line="530"/>
-        <location filename="../kindlecomicconverter/KCC_gui.py" line="531"/>
+        <location filename="../kindlecomicconverter/KCC_gui.py" line="542"/>
+        <location filename="../kindlecomicconverter/KCC_gui.py" line="543"/>
         <source>Creating EPUB files</source>
         <translation>EPUB 파일 생성 중</translation>
     </message>
     <message>
-        <location filename="../kindlecomicconverter/KCC_gui.py" line="553"/>
-        <location filename="../kindlecomicconverter/KCC_gui.py" line="564"/>
+        <location filename="../kindlecomicconverter/KCC_gui.py" line="567"/>
+        <location filename="../kindlecomicconverter/KCC_gui.py" line="585"/>
         <source>Error during conversion! Please consult &lt;a href=&quot;https://github.com/ciromattia/kcc/wiki/Error-messages&quot;&gt;wiki&lt;/a&gt; for more details.</source>
         <translation>변환 중 오류가 발생했습니다! 자세한 내용은 &lt;a href=&quot;https://github.com/ciromattia/kcc/wiki/Error-messages&quot;&gt;wiki&lt;/a&gt;를 참조하세요.</translation>
     </message>
     <message>
-        <location filename="../kindlecomicconverter/KCC_gui.py" line="556"/>
-        <location filename="../kindlecomicconverter/KCC_gui.py" line="567"/>
+        <location filename="../kindlecomicconverter/KCC_gui.py" line="570"/>
+        <location filename="../kindlecomicconverter/KCC_gui.py" line="588"/>
         <source>Error during conversion!</source>
         <translation>변환 중 오류가 발생했습니다!</translation>
     </message>
     <message>
-        <location filename="../kindlecomicconverter/KCC_gui.py" line="561"/>
+        <location filename="../kindlecomicconverter/KCC_gui.py" line="580"/>
         <source>Error during conversion %1:
 
 %2
@@ -357,62 +357,62 @@ Traceback:
 %3</translation>
     </message>
     <message>
-        <location filename="../kindlecomicconverter/KCC_gui.py" line="578"/>
+        <location filename="../kindlecomicconverter/KCC_gui.py" line="599"/>
         <source>Creating CBZ files... &lt;b&gt;Done!&lt;/b&gt;</source>
         <translation>CBZ 파일 생성 중... &lt;b&gt;완료!&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="../kindlecomicconverter/KCC_gui.py" line="580"/>
+        <location filename="../kindlecomicconverter/KCC_gui.py" line="601"/>
         <source>Creating folders... &lt;b&gt;Done!&lt;/b&gt;</source>
         <translation>폴더 생성 중... &lt;b&gt;완료!&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="../kindlecomicconverter/KCC_gui.py" line="582"/>
+        <location filename="../kindlecomicconverter/KCC_gui.py" line="603"/>
         <source>Creating PDF files... &lt;b&gt;Done!&lt;/b&gt;</source>
         <translation>PDF 파일 생성 중... &lt;b&gt;완료!&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="../kindlecomicconverter/KCC_gui.py" line="584"/>
+        <location filename="../kindlecomicconverter/KCC_gui.py" line="605"/>
         <source>Creating EPUB files... &lt;b&gt;Done!&lt;/b&gt;</source>
         <translation>EPUB 파일 생성 중... &lt;b&gt;완료!&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="../kindlecomicconverter/KCC_gui.py" line="586"/>
-        <location filename="../kindlecomicconverter/KCC_gui.py" line="589"/>
-        <location filename="../kindlecomicconverter/KCC_gui.py" line="590"/>
+        <location filename="../kindlecomicconverter/KCC_gui.py" line="607"/>
+        <location filename="../kindlecomicconverter/KCC_gui.py" line="610"/>
+        <location filename="../kindlecomicconverter/KCC_gui.py" line="611"/>
         <source>Creating MOBI files</source>
         <translation>MOBI 파일 생성 중</translation>
     </message>
     <message>
-        <location filename="../kindlecomicconverter/KCC_gui.py" line="610"/>
+        <location filename="../kindlecomicconverter/KCC_gui.py" line="631"/>
         <source>Creating MOBI files... &lt;b&gt;Done!&lt;/b&gt;</source>
         <translation>MOBI 파일 생성 중... &lt;b&gt;완료!&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="../kindlecomicconverter/KCC_gui.py" line="611"/>
-        <location filename="../kindlecomicconverter/KCC_gui.py" line="612"/>
+        <location filename="../kindlecomicconverter/KCC_gui.py" line="632"/>
+        <location filename="../kindlecomicconverter/KCC_gui.py" line="633"/>
         <source>Processing MOBI files</source>
         <translation>MOBI 파일 처리 중</translation>
     </message>
     <message>
-        <location filename="../kindlecomicconverter/KCC_gui.py" line="631"/>
+        <location filename="../kindlecomicconverter/KCC_gui.py" line="652"/>
         <source>Processing MOBI files... &lt;b&gt;Done!&lt;/b&gt;</source>
         <translation>MOBI 파일 처리 중... &lt;b&gt;완료!&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="../kindlecomicconverter/KCC_gui.py" line="639"/>
+        <location filename="../kindlecomicconverter/KCC_gui.py" line="660"/>
         <source>Kindle detected. Uploading covers... &lt;b&gt;Done!&lt;/b&gt;</source>
         <translation>Kindle 감지됨. 표지 업로드 중... &lt;b&gt;완료!&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="../kindlecomicconverter/KCC_gui.py" line="646"/>
-        <location filename="../kindlecomicconverter/KCC_gui.py" line="647"/>
+        <location filename="../kindlecomicconverter/KCC_gui.py" line="667"/>
+        <location filename="../kindlecomicconverter/KCC_gui.py" line="668"/>
         <source>Failed to process MOBI file!</source>
         <translation>MOBI 파일 처리 실패!</translation>
     </message>
     <message>
-        <location filename="../kindlecomicconverter/KCC_gui.py" line="656"/>
-        <location filename="../kindlecomicconverter/KCC_gui.py" line="658"/>
+        <location filename="../kindlecomicconverter/KCC_gui.py" line="677"/>
+        <location filename="../kindlecomicconverter/KCC_gui.py" line="679"/>
         <source>KindleGen failed to create MOBI!</source>
         <translation>KindleGen이 MOBI를 만들지 못했습니다!</translation>
     </message>
@@ -425,53 +425,53 @@ Traceback:
 </translation>
     </message>
     <message>
-        <location filename="../kindlecomicconverter/KCC_gui.py" line="665"/>
+        <location filename="../kindlecomicconverter/KCC_gui.py" line="685"/>
         <source>Created EPUB file was too big. Weird file structure?</source>
         <translation>생성된 EPUB 파일이 너무 큽니다. 파일 구조가 이상한가요?</translation>
     </message>
     <message>
-        <location filename="../kindlecomicconverter/KCC_gui.py" line="666"/>
+        <location filename="../kindlecomicconverter/KCC_gui.py" line="686"/>
         <source>EPUB file: %1MB. Supported size: ~350MB.</source>
         <translation>EPUB 파일: %1MB. 지원 크기: 약 350MB.</translation>
     </message>
     <message>
-        <location filename="../kindlecomicconverter/KCC_gui.py" line="680"/>
+        <location filename="../kindlecomicconverter/KCC_gui.py" line="702"/>
         <source>&lt;b&gt;All jobs completed.&lt;/b&gt;</source>
         <translation>&lt;b&gt;모든 작업이 완료되었습니다.&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="../kindlecomicconverter/KCC_gui.py" line="681"/>
+        <location filename="../kindlecomicconverter/KCC_gui.py" line="703"/>
         <source>All jobs completed.</source>
         <translation>모든 작업이 완료되었습니다.</translation>
     </message>
     <message>
-        <location filename="../kindlecomicconverter/KCC_gui.py" line="1223"/>
+        <location filename="../kindlecomicconverter/KCC_gui.py" line="1246"/>
         <source>&lt;b&gt;Tip:&lt;/b&gt; You can drag and drop image folders or comic files/archives into this window to convert.</source>
         <translation>&lt;b&gt;팁:&lt;/b&gt; 이미지 폴더나 만화 파일/아카이브를 이 창으로 드래그 앤 드롭하여 변환할 수 있습니다.</translation>
     </message>
     <message>
-        <location filename="../kindlecomicconverter/KCC_gui.py" line="1225"/>
+        <location filename="../kindlecomicconverter/KCC_gui.py" line="1248"/>
         <source>&lt;b&gt;Tip:&lt;/b&gt; Calibre may add margins! USB drop directly into the device&apos;s documents folder instead.</source>
         <translation>&lt;b&gt;팁:&lt;/b&gt; Calibre가 여백을 추가할 수 있습니다! 대신 기기의 documents 폴더에 USB로 직접 넣으세요.</translation>
     </message>
     <message>
-        <location filename="../kindlecomicconverter/KCC_gui.py" line="1227"/>
+        <location filename="../kindlecomicconverter/KCC_gui.py" line="1250"/>
         <source>&lt;b&gt;Tip:&lt;/b&gt; You can toggle easy/expert mode using button at top right.</source>
         <translation>&lt;b&gt;팁:&lt;/b&gt; 오른쪽 상단 버튼으로 쉬움/전문가 모드를 전환할 수 있습니다.</translation>
     </message>
     <message>
-        <location filename="../kindlecomicconverter/KCC_gui.py" line="1231"/>
+        <location filename="../kindlecomicconverter/KCC_gui.py" line="1254"/>
         <source>Since you are a new user of &lt;b&gt;KCC&lt;/b&gt; please see few &lt;a href=&quot;https://github.com/ciromattia/kcc/wiki/Important-tips&quot;&gt;important tips&lt;/a&gt;.</source>
         <translation>&lt;b&gt;KCC&lt;/b&gt;의 새 사용자이시라면 몇 가지 &lt;a href=&quot;https://github.com/ciromattia/kcc/wiki/Important-tips&quot;&gt;중요한 팁&lt;/a&gt;을 확인해 주세요.</translation>
     </message>
     <message>
-        <location filename="../kindlecomicconverter/KCC_gui.py" line="1236"/>
+        <location filename="../kindlecomicconverter/KCC_gui.py" line="1259"/>
         <source>&lt;a href=&quot;https://github.com/ciromattia/kcc#7-zip&quot;&gt;Install 7z (link)&lt;/a&gt; to enable CBZ/CBR/ZIP/etc processing.</source>
         <translation>&lt;a href=&quot;https://github.com/ciromattia/kcc#7-zip&quot;&gt;7z 설치(링크)&lt;/a&gt;하여 CBZ/CBR/ZIP 등 처리를 활성화하세요.</translation>
     </message>
     <message>
         <location filename="../kindlecomicconverter/KCC_gui.py" line="69"/>
-        <location filename="../kindlecomicconverter/KCC_gui.py" line="464"/>
+        <location filename="../kindlecomicconverter/KCC_gui.py" line="469"/>
         <source>Conversion interrupted.</source>
         <translation>변환이 중단되었습니다.</translation>
     </message>
@@ -577,40 +577,40 @@ Traceback:
 <context>
     <name>KCCGUI_MetaEditor</name>
     <message>
-        <location filename="../kindlecomicconverter/KCC_gui.py" line="2027"/>
+        <location filename="../kindlecomicconverter/KCC_gui.py" line="2055"/>
         <source>CBR files in selection are read-only.</source>
         <translation>선택한 CBR 파일은 읽기 전용입니다.</translation>
     </message>
     <message>
-        <location filename="../kindlecomicconverter/KCC_gui.py" line="2035"/>
+        <location filename="../kindlecomicconverter/KCC_gui.py" line="2063"/>
         <source>Editing %1 files.</source>
         <translation>%1개 파일을 편집 중입니다.</translation>
     </message>
     <message>
-        <location filename="../kindlecomicconverter/KCC_gui.py" line="2044"/>
-        <location filename="../kindlecomicconverter/KCC_gui.py" line="2246"/>
-        <location filename="../kindlecomicconverter/KCC_gui.py" line="2254"/>
-        <location filename="../kindlecomicconverter/KCC_gui.py" line="2257"/>
+        <location filename="../kindlecomicconverter/KCC_gui.py" line="2072"/>
+        <location filename="../kindlecomicconverter/KCC_gui.py" line="2276"/>
+        <location filename="../kindlecomicconverter/KCC_gui.py" line="2284"/>
+        <location filename="../kindlecomicconverter/KCC_gui.py" line="2287"/>
         <source>(multiple files)</source>
         <translation>（여러 파일）</translation>
     </message>
     <message>
-        <location filename="../kindlecomicconverter/KCC_gui.py" line="2088"/>
+        <location filename="../kindlecomicconverter/KCC_gui.py" line="2116"/>
         <source>Separate authors with a comma.</source>
         <translation>작가는 쉼표로 구분하세요.</translation>
     </message>
     <message>
-        <location filename="../kindlecomicconverter/KCC_gui.py" line="2124"/>
+        <location filename="../kindlecomicconverter/KCC_gui.py" line="2152"/>
         <source>No changes to apply.</source>
         <translation>적용할 변경 사항이 없습니다.</translation>
     </message>
     <message>
-        <location filename="../kindlecomicconverter/KCC_gui.py" line="2133"/>
+        <location filename="../kindlecomicconverter/KCC_gui.py" line="2161"/>
         <source>Processing %1/%2: %3</source>
         <translation>처리 중 %1/%2: %3</translation>
     </message>
     <message>
-        <location filename="../kindlecomicconverter/KCC_gui.py" line="2154"/>
+        <location filename="../kindlecomicconverter/KCC_gui.py" line="2182"/>
         <source>
 ...and %1 more</source>
         <translation>
@@ -625,17 +625,17 @@ Traceback:
 %1%2</translation>
     </message>
     <message>
-        <location filename="../kindlecomicconverter/KCC_gui.py" line="2158"/>
+        <location filename="../kindlecomicconverter/KCC_gui.py" line="2187"/>
         <source>Errors occurred.</source>
         <translation>오류가 발생했습니다.</translation>
     </message>
     <message>
-        <location filename="../kindlecomicconverter/KCC_gui.py" line="2160"/>
+        <location filename="../kindlecomicconverter/KCC_gui.py" line="2189"/>
         <source>Successfully updated %1 files.</source>
         <translation>%1개 파일을 성공적으로 업데이트했습니다.</translation>
     </message>
     <message>
-        <location filename="../kindlecomicconverter/KCC_gui.py" line="2167"/>
+        <location filename="../kindlecomicconverter/KCC_gui.py" line="2196"/>
         <source>%1 field must be a number.</source>
         <translation>%1 필드는 숫자여야 합니다.</translation>
     </message>
@@ -654,8 +654,8 @@ Traceback:
 %2</translation>
     </message>
     <message>
-        <location filename="../kindlecomicconverter/KCC_gui.py" line="2243"/>
-        <location filename="../kindlecomicconverter/KCC_gui.py" line="2256"/>
+        <location filename="../kindlecomicconverter/KCC_gui.py" line="2273"/>
+        <location filename="../kindlecomicconverter/KCC_gui.py" line="2286"/>
         <source>e.g., 5 or 1-10 or 1,3,5</source>
         <translation>예: 5 또는 1-10 또는 1,3,5</translation>
     </message>
@@ -663,7 +663,7 @@ Traceback:
 <context>
     <name>VersionThread</name>
     <message>
-        <location filename="../kindlecomicconverter/KCC_gui.py" line="224"/>
+        <location filename="../kindlecomicconverter/KCC_gui.py" line="229"/>
         <source>The new version is available!</source>
         <translation>새 버전을 사용할 수 있습니다!</translation>
     </message>
