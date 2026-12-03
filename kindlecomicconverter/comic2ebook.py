@@ -974,7 +974,7 @@ def getWorkFolder(afile, options, workdir=None):
                 mupdf_pdf_process_pages_parallel(afile, fullPath, target_width, target_height, options.pdfwidth)
             except Exception as e:
                 rmtree(path, True)
-                raise UserWarning("Failed to extract images from PDF file. %1", e)
+                raise UserWarning("Failed to extract images from PDF file. %1", str(e))
             return workdir
         else:
             if not os.path.exists(fullPath):
