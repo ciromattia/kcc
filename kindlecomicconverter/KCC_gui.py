@@ -1343,12 +1343,12 @@ class KCCGUI(QObject, KCC_ui.Ui_mainWindow):
         s.feed(html)
         return s.get_data()
 
-    def addMessage(self, message, icon, replace=False, args=None):
+    def addMessage(self, message, icon, replace=False, *args):
         # message 为英文原文（QT_TRANSLATE_NOOP 返回）；内部翻译并保存原文供语言切换时重译。
         # 已翻译/动态文本经 self.tr() 查不到 key 会原样返回，因此同样安全。
         translated = self.tr(message)
         if args:
-            translated = i18n.tr_arg(translated, args)
+            translated = i18n.tr_arg(translated, *args)
         if icon != '':
             icon = getattr(self.icons, icon)
             item = QListWidgetItem(icon, '   ' + self.stripTags(translated))
