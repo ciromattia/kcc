@@ -66,27 +66,27 @@ from . import KCC_ui
 from . import KCC_ui_editor
 
 C2E_TRANSLATIONS = [
-    QCoreApplication.translate("KCCGUI", "Conversion interrupted."),
-    QCoreApplication.translate("KCCGUI", 'Source files are probably created by KCC. The second conversion will decrease quality.'),
-    QCoreApplication.translate("KCCGUI", "One of workers crashed. Maybe restart PC. Cause: %1 %2"),
-    QCoreApplication.translate("KCCGUI", "C2E: Source directory is empty."),
-    QCoreApplication.translate("KCCGUI", "mupdf_pdf_extract_page_image() function can be used only with single image pages."),
-    QCoreApplication.translate("KCCGUI", 'PDF input can also use legacy extract option if you have any problems'),
-    QCoreApplication.translate("KCCGUI", "Not enough disk space to perform conversion. Try Temp Directory option."),
-    QCoreApplication.translate("KCCGUI", "Failed to prepare a workspace."),
-    QCoreApplication.translate("KCCGUI", "Failed to extract images from PDF file."),
-    QCoreApplication.translate("KCCGUI", "Failed to extract images from PDF file. %1"),
-    QCoreApplication.translate("KCCGUI", "Failed to open source file/directory."),
-    QCoreApplication.translate("KCCGUI", 'Unsupported directory structure.'),
-    QCoreApplication.translate("KCCGUI", 'Pillow was compiled without JPG and/or PNG decoder.'),
-    QCoreApplication.translate("KCCGUI", 'Image file %1 is corrupted. Error: %2'),
-    QCoreApplication.translate("KCCGUI", 'More than 25% of images are smaller than target device resolution.'),
-    QCoreApplication.translate("KCCGUI", 'Consider enabling stretching or upscaling to improve readability.'),
-    QCoreApplication.translate("KCCGUI", 'MOBI/Send to Kindle not supported for non-Kindle profiles'),
-    QCoreApplication.translate("KCCGUI", 'Your <a href="https://www.amazon.com/b?node=23496309011">KindleGen</a>'
-                                       ' is outdated! MOBI conversion might fail.'),
-    QCoreApplication.translate("KCCGUI", "kindlegen: %1\n\n Re-install or re-open Rosetta/Kindle Previewer/other Intel app?"),
-    QCoreApplication.translate("KCCGUI", 'Fusion requires at least 2 sources. Did you forget to uncheck fusion?'),
+    QT_TRANSLATE_NOOP("KCCGUI", "Conversion interrupted."),
+    QT_TRANSLATE_NOOP("KCCGUI", 'Source files are probably created by KCC. The second conversion will decrease quality.'),
+    QT_TRANSLATE_NOOP("KCCGUI", "One of workers crashed. Maybe restart PC. Cause: %1 %2"),
+    QT_TRANSLATE_NOOP("KCCGUI", "C2E: Source directory is empty."),
+    QT_TRANSLATE_NOOP("KCCGUI", "mupdf_pdf_extract_page_image() function can be used only with single image pages."),
+    QT_TRANSLATE_NOOP("KCCGUI", 'PDF input can also use legacy extract option if you have any problems'),
+    QT_TRANSLATE_NOOP("KCCGUI", "Not enough disk space to perform conversion. Try Temp Directory option."),
+    QT_TRANSLATE_NOOP("KCCGUI", "Failed to prepare a workspace."),
+    QT_TRANSLATE_NOOP("KCCGUI", "Failed to extract images from PDF file."),
+    QT_TRANSLATE_NOOP("KCCGUI", "Failed to extract images from PDF file. %1"),
+    QT_TRANSLATE_NOOP("KCCGUI", "Failed to open source file/directory."),
+    QT_TRANSLATE_NOOP("KCCGUI", 'Unsupported directory structure.'),
+    QT_TRANSLATE_NOOP("KCCGUI", 'Pillow was compiled without JPG and/or PNG decoder.'),
+    QT_TRANSLATE_NOOP("KCCGUI", 'Image file %1 is corrupted. Error: %2'),
+    QT_TRANSLATE_NOOP("KCCGUI", 'More than 25% of images are smaller than target device resolution.'),
+    QT_TRANSLATE_NOOP("KCCGUI", 'Consider enabling stretching or upscaling to improve readability.'),
+    QT_TRANSLATE_NOOP("KCCGUI", 'MOBI/Send to Kindle not supported for non-Kindle profiles'),
+    QT_TRANSLATE_NOOP("KCCGUI", 'Your <a href="https://www.amazon.com/b?node=23496309011">KindleGen</a>'
+                                ' is outdated! MOBI conversion might fail.'),
+    QT_TRANSLATE_NOOP("KCCGUI", "kindlegen: %1\n\n Re-install or re-open Rosetta/Kindle Previewer/other Intel app?"),
+    QT_TRANSLATE_NOOP("KCCGUI", 'Fusion requires at least 2 sources. Did you forget to uncheck fusion?'),
 ]
 
 class QApplicationMessaging(QApplication):
@@ -139,6 +139,8 @@ class QMainWindowKCC(QMainWindow):
     progressBarTick = Signal(str)
     modeConvert = Signal(int)
     addMessage = Signal(str, str, bool)
+    addMessage1 = Signal(str, str, bool, str)
+    addMessage2 = Signal(str, str, bool, str, str)
     addTrayMessage = Signal(str, str)
     showDialog = Signal(str, str)
     showDialog1 = Signal(str, str, str)
@@ -494,7 +496,10 @@ class WorkerThread(QThread):
                 currentJobs.clear()
                 job, fusion_cover_path = comic2ebook.makeFusion(bookDir, self)
                 currentJobs.append(job)
-                MW.addMessage.emit(i18n.tr_arg(QCoreApplication.translate('KCCGUI', 'Created fusion at %1'), currentJobs[0]), 'info', False)
+                MW.addMessage1.emit(QT_TRANSLATE_NOOP('KCCGUI', 'Created fusion at %1'),
+                                    'info',
+                                    False,
+                                    currentJobs[0])
             except Exception as e:
                 translated_error = QCoreApplication.translate('KCCGUI', str(e))
                 print(translated_error)
@@ -519,7 +524,11 @@ class WorkerThread(QThread):
                 self.clean()
                 return
             self.errors = False
-            MW.addMessage.emit(i18n.tr_arg(QCoreApplication.translate('KCCGUI', '<b>%1Source:</b> %2'), job_progress_number, job), 'info', False)
+            MW.addMessage2.emit(QT_TRANSLATE_NOOP('KCCGUI', '<b>%1Source:</b> %2'),
+                                'info',
+                                False,
+                                job_progress_number,
+                                job)
             if gui_current_format == 'CBZ':
                 MW.addMessage.emit(QT_TRANSLATE_NOOP('KCCGUI', 'Creating CBZ files'), 'info', False)
                 GUI.progress.content = QCoreApplication.translate('KCCGUI', 'Creating CBZ files')
@@ -551,8 +560,10 @@ class WorkerThread(QThread):
                     self.errors = True
                     if len(warn.args) <= 1:
                         MW.addMessage.emit(str(warn), 'warning', False)
+                    elif len(warn.args) == 2:
+                        MW.addMessage1.emit(str(warn.args[0]), 'warning', False, warn.args[1])
                     else:
-                        MW.addMessage.emit(str(warn.args[0]), 'warning', False, warn.args[1:])
+                        MW.addMessage2.emit(str(warn.args[0]), 'warning', False, warn.args[1], warn.args[2])
                     MW.addMessage.emit(QT_TRANSLATE_NOOP('KCCGUI', 'Error during conversion! Please consult '
                                        '<a href="https://github.com/ciromattia/kcc/wiki/Error-messages">wiki</a> '
                                        'for more details.'), 'error', False)
@@ -667,8 +678,10 @@ class WorkerThread(QThread):
                                                 str(self.kindlegenErrorCode[1]))
                         if self.kindlegenErrorCode[0] == 23026:
                             MW.addMessage.emit(QT_TRANSLATE_NOOP('KCCGUI', 'Created EPUB file was too big. Weird file structure?'), 'error', False)
-                            MW.addMessage.emit(i18n.tr_arg(QCoreApplication.translate('KCCGUI', 'EPUB file: %1MB. Supported size: ~350MB.'), str(epubSize)),
-                                               'error', False)
+                            MW.addMessage1.emit(QT_TRANSLATE_NOOP('KCCGUI', 'EPUB file: %1MB. Supported size: ~350MB.'),
+                                                'error',
+                                                False,
+                                                str(epubSize))
                 else:
                     for item in outputPath:
                         if GUI.targetDirectory and GUI.targetDirectory != os.path.dirname(item):
