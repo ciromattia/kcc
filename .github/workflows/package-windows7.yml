@@ -75,4 +75,5 @@ jobs:
           generate_release_notes: false
           files: |
             LICENSE.txt
+            LICENSE_pymupdf.txt
             dist/*.exe
