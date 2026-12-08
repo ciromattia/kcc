@@ -41,7 +41,7 @@ KCC's main goal is maximum image quality at significantly smaller file size. For
 3) fixes black levels to avoid gray/faded blacks found in many Kindle Store manga.
 (The original source was gray, KCC processing made it black.)
 
-![black](images/black_white2.jpeg)
+![black](images/black_white3.jpeg)
 
 [Title: Fire Force | Author: Atsushi Ohkubo | Publisher: Kodansha | Source: Humble Bundle]
 
