@@ -63,7 +63,7 @@ jobs:
           name: windows-build-${{ runner.arch }}-${{ matrix.entry }}
           path: dist/*.exe
       - id: optional_step_id
-        uses: signpath/github-action-submit-signing-request@v3.1
+        uses: signpath/github-action-submit-signing-request@v3.2
         if: ${{ github.repository == 'ciromattia/kcc' }}
         with:
          api-token: '${{ secrets.SIGNPATH_API_TOKEN }}'
