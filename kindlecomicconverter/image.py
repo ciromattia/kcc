@@ -633,6 +633,16 @@ class ComicPage:
             else:
                 self.image = ImageOps.contain(self.image, self.size, method=method)
 
+        if self.rotated and self.opt.kindle_azw3 and not self.opt.kfx and self.image.size != tuple(self.size):
+            # The fixed-layout viewport uses the saved image dimensions.
+            extra_width = self.size[0] - self.image.width
+            extra_height = self.size[1] - self.image.height
+            left = extra_width // 2
+            top = extra_height // 2
+            self.image = ImageOps.expand(
+                self.image, (left, top, extra_width - left, extra_height - top), fill=self.fill
+            )
+
     def resize_method(self):
         if self.image.size[0] <= self.size[0] and self.image.size[1] <= self.size[1]:
             return Image.Resampling.BICUBIC
