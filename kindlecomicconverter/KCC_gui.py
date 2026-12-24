@@ -722,6 +722,33 @@ class SystemTrayIcon(QSystemTrayIcon):
             self.showMessage('Kindle Comic Converter', message, icon)
 
 
+def open_settings(settings_key):
+    settings = QSettings('ciromattia', settings_key)
+    try:
+        settings.value('language')
+        return settings
+    except Exception:
+        pass
+    path = settings.fileName()
+    backup = path + '.bak'
+    counter = 1
+    while os.path.exists(backup):
+        backup = f'{path}.bak.{counter}'
+        counter += 1
+    try:
+        del settings
+        if os.path.exists(path):
+            os.replace(path, backup)
+    except OSError:
+        pass
+    recovered = QSettings('ciromattia', settings_key)
+    try:
+        recovered.value('language')
+        return recovered
+    except Exception:
+        return QSettings(os.path.join(gettempdir(), f'{settings_key}.conf'), QSettings.Format.IniFormat)
+
+
 class KCCGUI(QObject, KCC_ui.Ui_mainWindow):
     def selectDefaultOutputFolder(self):
         dname = QFileDialog.getExistingDirectory(MW, self.tr('Select default output folder'), self.defaultOutputFolder)
@@ -1477,57 +1504,57 @@ class KCCGUI(QObject, KCC_ui.Ui_mainWindow):
         self.settings.setValue('startNumber', self.startNumber + 1)
         self.settings.setValue('startNumber2', self.startNumber2 + 1)
         self.settings.setValue('windowSize', str(MW.size().width()) + 'x' + str(MW.size().height()))
-        self.settings.setValue('options', {'mangaBox': GUI.mangaBox.checkState(),
-                                           'lightnovelBox': GUI.lightnovelBox.checkState(),
-                                           'wallpaperBox': GUI.wallpaperBox.checkState(),
-                                           'ebokBox': GUI.ebokBox.checkState(),
-                                           'invertDirectionBox': GUI.invertDirectionBox.checkState(),
+        self.settings.setValue('options', {'mangaBox': GUI.mangaBox.checkState().value,
+                                           'lightnovelBox': GUI.lightnovelBox.checkState().value,
+                                           'wallpaperBox': GUI.wallpaperBox.checkState().value,
+                                           'ebokBox': GUI.ebokBox.checkState().value,
+                                           'invertDirectionBox': GUI.invertDirectionBox.checkState().value,
                                            'languageEdit': GUI.languageEdit.text(),
-                                           'rotateBox': GUI.rotateBox.checkState(),
-                                           'qualityBox': GUI.qualityBox.checkState(),
-                                           'vertical4PanelBox': GUI.vertical4PanelBox.checkState(),
-                                           'legacyPanelViewBox': GUI.vertical4PanelBox.checkState(),
-                                           'gammaBox': GUI.gammaBox.checkState(),
-                                           'autoLevelBox': GUI.autoLevelBox.checkState(),
-                                           'autocontrastBox': GUI.autocontrastBox.checkState(),
-                                           'croppingBox': GUI.croppingBox.checkState(),
+                                           'rotateBox': GUI.rotateBox.checkState().value,
+                                           'qualityBox': GUI.qualityBox.checkState().value,
+                                           'vertical4PanelBox': GUI.vertical4PanelBox.checkState().value,
+                                           'legacyPanelViewBox': GUI.vertical4PanelBox.checkState().value,
+                                           'gammaBox': GUI.gammaBox.checkState().value,
+                                           'autoLevelBox': GUI.autoLevelBox.checkState().value,
+                                           'autocontrastBox': GUI.autocontrastBox.checkState().value,
+                                           'croppingBox': GUI.croppingBox.checkState().value,
                                            'croppingPowerSlider': float(self.croppingPowerValue) * 100,
                                            'preserveMarginBox': self.preserveMarginBox.value(),
-                                           'interPanelCropBox': GUI.interPanelCropBox.checkState(),
-                                           'upscaleBox': GUI.upscaleBox.checkState(),
-                                           'borderBox': GUI.borderBox.checkState(),
-                                           'webtoonBox': GUI.webtoonBox.checkState(),
-                                           'outputSplit': GUI.outputSplit.checkState(),
-                                           'colorBox': GUI.colorBox.checkState(),
-                                           'eraseRainbowBox': GUI.eraseRainbowBox.checkState(),
-                                           'disableProcessingBox': GUI.disableProcessingBox.checkState(),
-                                           'legacyExtractBox': GUI.legacyExtractBox.checkState(),
-                                           'pdfWidthBox': GUI.pdfWidthBox.checkState(),
-                                           'smartCoverCropBox': GUI.smartCoverCropBox.checkState(),
-                                           'coverFillBox': GUI.coverFillBox.checkState(),
-                                           'metadataTitleBox': GUI.metadataTitleBox.checkState(),
-                                           'keepComicInfoBox': GUI.keepComicInfoBox.checkState(),
-                                           'mozJpegBox': GUI.mozJpegBox.checkState(),
-                                           'forcePngRgbBox': GUI.forcePngRgbBox.checkState(),
-                                           'webpBox': GUI.webpBox.checkState(),
-                                           'pngLegacyBox': GUI.pngLegacyBox.checkState(),
-                                           'noQuantizeBox': GUI.noQuantizeBox.checkState(),
-                                           'jpegQualityBox': GUI.jpegQualityBox.checkState(),
+                                           'interPanelCropBox': GUI.interPanelCropBox.checkState().value,
+                                           'upscaleBox': GUI.upscaleBox.checkState().value,
+                                           'borderBox': GUI.borderBox.checkState().value,
+                                           'webtoonBox': GUI.webtoonBox.checkState().value,
+                                           'outputSplit': GUI.outputSplit.checkState().value,
+                                           'colorBox': GUI.colorBox.checkState().value,
+                                           'eraseRainbowBox': GUI.eraseRainbowBox.checkState().value,
+                                           'disableProcessingBox': GUI.disableProcessingBox.checkState().value,
+                                           'legacyExtractBox': GUI.legacyExtractBox.checkState().value,
+                                           'pdfWidthBox': GUI.pdfWidthBox.checkState().value,
+                                           'smartCoverCropBox': GUI.smartCoverCropBox.checkState().value,
+                                           'coverFillBox': GUI.coverFillBox.checkState().value,
+                                           'metadataTitleBox': GUI.metadataTitleBox.checkState().value,
+                                           'keepComicInfoBox': GUI.keepComicInfoBox.checkState().value,
+                                           'mozJpegBox': GUI.mozJpegBox.checkState().value,
+                                           'forcePngRgbBox': GUI.forcePngRgbBox.checkState().value,
+                                           'webpBox': GUI.webpBox.checkState().value,
+                                           'pngLegacyBox': GUI.pngLegacyBox.checkState().value,
+                                           'noQuantizeBox': GUI.noQuantizeBox.checkState().value,
+                                           'jpegQualityBox': GUI.jpegQualityBox.checkState().value,
                                            'jpegQuality': GUI.jpegQualitySpinBox.value(),
                                            'widthBox': GUI.widthBox.value(),
                                            'heightBox': GUI.heightBox.value(),
-                                           'deleteBox': GUI.deleteBox.checkState(),
-                                           'tempDirBox': GUI.tempDirBox.checkState(),
-                                           'spreadShiftBox': GUI.spreadShiftBox.checkState(),
-                                           'onePageLandscapeBox': GUI.onePageLandscapeBox.checkState(),
-                                           'fileFusionBox': GUI.fileFusionBox.checkState(),
-                                           'defaultOutputFolderBox': GUI.defaultOutputFolderBox.checkState(),
-                                           'noRotateBox': GUI.noRotateBox.checkState(),
-                                           'rotateRightBox': GUI.rotateRightBox.checkState(),
-                                           'rotateFirstBox': GUI.rotateFirstBox.checkState(),
-                                           'maximizeStrips': GUI.maximizeStrips.checkState(),
+                                           'deleteBox': GUI.deleteBox.checkState().value,
+                                           'tempDirBox': GUI.tempDirBox.checkState().value,
+                                           'spreadShiftBox': GUI.spreadShiftBox.checkState().value,
+                                           'onePageLandscapeBox': GUI.onePageLandscapeBox.checkState().value,
+                                           'fileFusionBox': GUI.fileFusionBox.checkState().value,
+                                           'defaultOutputFolderBox': GUI.defaultOutputFolderBox.checkState().value,
+                                           'noRotateBox': GUI.noRotateBox.checkState().value,
+                                           'rotateRightBox': GUI.rotateRightBox.checkState().value,
+                                           'rotateFirstBox': GUI.rotateFirstBox.checkState().value,
+                                           'maximizeStrips': GUI.maximizeStrips.checkState().value,
                                            'gammaSlider': float(self.gammaValue) * 100,
-                                           'chunkSizeCheckBox': GUI.chunkSizeCheckBox.checkState(),
+                                           'chunkSizeCheckBox': GUI.chunkSizeCheckBox.checkState().value,
                                            'chunkSizeBox': GUI.chunkSizeBox.value()})
         self.settings.sync()
         self.tray.hide()
@@ -1585,7 +1612,7 @@ class KCCGUI(QObject, KCC_ui.Ui_mainWindow):
         settings_key = 'kcc10'
         if Version(qVersion()) <= Version('6.4.3'):
             settings_key += '-legacy'
-        self.settings = QSettings('ciromattia', settings_key)
+        self.settings = open_settings(settings_key)
         self.language = str(self.settings.value('language', i18n.DEFAULT_LANGUAGE))
         self.language = i18n.apply_language(self.language)
         self.setupUi(MW)
