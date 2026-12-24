@@ -173,6 +173,8 @@ def ignore_pixels_near_edge(bw_img: Image):
 
     for edge_box, inner_box in zip(edge_bbox, inner_bbox):
         inner_edge = bw_img.crop(inner_box)
+        if inner_edge.height == 0 or inner_edge.width == 0:
+            continue
         h = inner_edge.histogram()
         imperfections = h[255] / (inner_edge.height * inner_edge.width)
 
