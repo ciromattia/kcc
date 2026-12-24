@@ -194,6 +194,9 @@ class Icons:
         self.fanatical = QIcon()
         self.fanatical.addPixmap(QPixmap(":/Brand/icons/fanatical.png"), QIcon.Mode.Normal, QIcon.State.Off)
 
+        self.youtube = QIcon()
+        self.youtube.addPixmap(QPixmap(":/Brand/icons/yt_icon_red_digital.png"), QIcon.Mode.Normal, QIcon.State.Off)
+
 
 class VersionThread(QThread):
     def __init__(self, startNumber2):
