@@ -70,6 +70,7 @@ from . import __version__
 ImageFile.LOAD_TRUNCATED_IMAGES = True
 OS_SORT_KEY = os_sort_keygen()
 KF7_KINDLES = ('K1', 'K2', 'K34', 'KDX')
+FILENAME_CHAPTER_RE = re.compile(r'(?<![a-z0-9])c([0-9]{3,4})(?:p[0-9]+)?(?![a-z0-9])', re.I | re.ASCII)
 
 # https://www.mobileread.com/forums/showpost.php?p=4213802&postcount=4
 KOBO_TOUCH_DRIVER_REGEX = re.compile(r'[\/\\\?%\*:;\|\"\'><\$!]')
@@ -237,7 +238,7 @@ def buildHTML(path, imgfile, imgfilepath, imgfile2=None):
     return path, imgfile
 
 
-def buildNCX(dstdir, title, chapters, chapternames):
+def buildNCX(dstdir, title, chapters, chapternames, page_bookmarks=False):
     ncxfile = os.path.join(dstdir, 'OEBPS', 'toc.ncx')
     f = open(ncxfile, "w", encoding='UTF-8')
     f.writelines(["<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n",
@@ -255,7 +256,7 @@ def buildNCX(dstdir, title, chapters, chapternames):
         folder = chapter[0].replace(os.path.join(dstdir, 'OEBPS'), '').lstrip('/').lstrip('\\\\')
         filename = getImageFileName(os.path.join(folder, chapter[1]))
         navID = folder.replace('/', '_').replace('\\', '_')
-        if options.comicinfo_chapters:
+        if page_bookmarks:
             title = chapternames[chapter[1]]
             navID = filename[0].replace('/', '_').replace('\\', '_')
         elif os.path.basename(folder) != "Text":
@@ -267,7 +268,7 @@ def buildNCX(dstdir, title, chapters, chapternames):
     f.close()
 
 
-def buildNAV(dstdir, title, chapters, chapternames):
+def buildNAV(dstdir, title, chapters, chapternames, page_bookmarks=False):
     navfile = os.path.join(dstdir, 'OEBPS', 'nav.xhtml')
     f = open(navfile, "w", encoding='UTF-8')
     f.writelines(["<?xml version=\"1.0\" encoding=\"utf-8\"?>\n",
@@ -283,7 +284,7 @@ def buildNAV(dstdir, title, chapters, chapternames):
     for chapter in chapters:
         folder = chapter[0].replace(os.path.join(dstdir, 'OEBPS'), '').lstrip('/').lstrip('\\\\')
         filename = getImageFileName(os.path.join(folder, chapter[1]))
-        if options.comicinfo_chapters:
+        if page_bookmarks:
             title = chapternames[chapter[1]]
         elif os.path.basename(folder) != "Text":
             title = chapternames[os.path.basename(folder)]
@@ -295,7 +296,7 @@ def buildNAV(dstdir, title, chapters, chapternames):
     for chapter in chapters:
         folder = chapter[0].replace(os.path.join(dstdir, 'OEBPS'), '').lstrip('/').lstrip('\\\\')
         filename = getImageFileName(os.path.join(folder, chapter[1]))
-        if options.comicinfo_chapters:
+        if page_bookmarks:
             title = chapternames[chapter[1]]
         elif os.path.basename(folder) != "Text":
             title = chapternames[os.path.basename(folder)]
@@ -517,7 +518,8 @@ def buildOPF(dstdir, title, filelist, originalpath, cover=None):
                   "</container>"])
     f.close()
 
-def buildEPUB(path, chapternames, tomenumber, ischunked, cover: image.Cover, originalpath, job_progress='', len_tomes=0):
+def buildEPUB(path, chapternames, tomenumber, ischunked, cover: image.Cover, originalpath,
+              job_progress='', len_tomes=0, filename_chapters=None):
     filelist = []
     chapterlist = []
     os.mkdir(os.path.join(path, 'OEBPS', 'Text'))
@@ -630,7 +632,8 @@ def buildEPUB(path, chapternames, tomenumber, ischunked, cover: image.Cover, ori
     if ischunked:
        options.comicinfo_chapters = []
 
-    if options.comicinfo_chapters:
+    page_bookmarks = bool(options.comicinfo_chapters)
+    if page_bookmarks:
         chapterlist = []
 
         diff_delta = 0
@@ -653,8 +656,23 @@ def buildEPUB(path, chapternames, tomenumber, ischunked, cover: image.Cover, ori
             filename = filelist[pageid][1]
             chapterlist.append((filelist[pageid][0].replace('Images', 'Text'), filename))
             chapternames[filename] = aChapter[1]
-    buildNCX(path, options.title, chapterlist, chapternames)
-    buildNAV(path, options.title, chapterlist, chapternames)
+    elif filename_chapters:
+        inferred_chapters = []
+        previous_chapter = None
+        for dirpath, filename in filelist:
+            # Split/rotated pages retain the source image's sanitized stem.
+            stem = getImageFileName(filename)[0].partition('-kcc-')[0]
+            chapter = filename_chapters.get(stem)
+            if chapter is not None and chapter != previous_chapter:
+                inferred_chapters.append((dirpath.replace('Images', 'Text'), filename))
+                chapternames[filename] = f'Chapter {chapter}'
+                previous_chapter = chapter
+        if inferred_chapters:
+            chapterlist = inferred_chapters
+            page_bookmarks = True
+
+    buildNCX(path, options.title, chapterlist, chapternames, page_bookmarks)
+    buildNAV(path, options.title, chapterlist, chapternames, page_bookmarks)
     buildOPF(path, options.title, filelist, originalpath, cover)
 
 
@@ -1242,18 +1260,22 @@ def removeNonImages(filetree):
         raise RuntimeError('\n'.join(warning))
 
 
-def sanitizeTree(filetree, options, prefix='kcc'):
+def sanitizeTree(filetree, options, prefix='kcc', filename_chapters=None):
     chapterNames = {}
     page = 1
     cover_path = None
     for root, dirs, files in os.walk(filetree):
         files.sort(key=OS_SORT_KEY)
         for name in files:
-            _, ext = getImageFileName(name)
+            stem, ext = getImageFileName(name)
 
             # 9999 page limit
             unique_name = f'{prefix}-{page:04}'
             page += 1
+            if filename_chapters is not None:
+                chapters = {int(number) for number in FILENAME_CHAPTER_RE.findall(stem)}
+                if len(chapters) == 1:
+                    filename_chapters[unique_name] = chapters.pop()
 
             newKey = os.path.join(root, unique_name + ext)
             key = os.path.join(root, name)
@@ -1523,6 +1545,8 @@ def makeParser():
                                 help="Keep any original ComicInfo.xml files")
     output_options.add_argument("-a", "--author", action="store", dest="author", default="defaultauthor",
                                 help="Author name [Default=KCC]")
+    output_options.add_argument("--chapters-from-filenames", action="store_true",
+                                help="Make an EPUB table of contents from cNNN/cNNNN markers in flat image collections")
     output_options.add_argument("--language", action="store", dest="language", default="en-US",
                                 help="EPUB language [Default=en-US]")
     output_options.add_argument("-f", "--format", action="store", dest="format", default="Auto",
@@ -1924,13 +1948,23 @@ def makeBook(source, fusion_cover_path=None, qtgui=None, job_progress=''):
         
         return [output_file]
 
-    getMetadata(os.path.join(path, "OEBPS", "Images"), source)
-    removeNonImages(os.path.join(path, "OEBPS", "Images"))
-    detectSuboptimalProcessing(os.path.join(path, "OEBPS", "Images"), source)
-    chapterNames, cover_path = sanitizeTree(os.path.join(path, 'OEBPS', 'Images'), options)
+    images_root = os.path.join(path, 'OEBPS', 'Images')
+    getMetadata(images_root, source)
+    removeNonImages(images_root)
+    detectSuboptimalProcessing(images_root, source)
 
-    if os.path.exists(source+'.json'):
-        flattenTree(os.path.join(path, 'OEBPS', 'Images'))
+    has_spread_edits = os.path.exists(source + '.json')
+    filename_chapters = None
+    # Only infer chapters when filenames still map to a single book's source pages.
+    if (options.chapters_from_filenames and options.format == 'EPUB'
+            and not (options.comicinfo_chapters or options.filefusion or options.webtoon
+                     or options.batchsplit or options.targetsize or has_spread_edits)
+            and not any(entry.is_dir() for entry in Path(images_root).iterdir())):
+        filename_chapters = {}
+    chapterNames, cover_path = sanitizeTree(images_root, options, filename_chapters=filename_chapters)
+
+    if has_spread_edits:
+        flattenTree(images_root)
         chapterNames = {}
         cover_path = None
         with open(source+'.json') as f:
@@ -2083,7 +2117,8 @@ def makeBook(source, fusion_cover_path=None, qtgui=None, job_progress=''):
                 buildEPUB(tome, chapterNames, tomeNumber, True, cover, source, job_progress, len(tomes))
                 filepath.append(getOutputFilename(source, options.output, '.epub', ' ' + str(tomeNumber)))
             else:
-                buildEPUB(tome, chapterNames, tomeNumber, False, cover, source, job_progress)
+                buildEPUB(tome, chapterNames, tomeNumber, False, cover, source, job_progress,
+                          filename_chapters=filename_chapters)
                 filepath.append(getOutputFilename(source, options.output, '.epub', ''))
             makeZIP(filepath[-1], tome, job_progress, True)
         rmtree(tome, True)
