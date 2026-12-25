@@ -1,12 +1,12 @@
 PySide6; platform_system == 'Linux'
 PySide6<=6.10.0; platform_system != 'Linux'
 Pillow>=11.3.0
-psutil>=7.2.2
-requests>=2.34.2
-python-slugify>=9.1.3
+psutil
+requests
+python-slugify
 packaging
-mozjpeg-lossless-optimization>=1.2.0
-natsort>=8.4.0
-numpy>=1.22.4
+mozjpeg-lossless-optimization
+natsort
+numpy
 pymupdf-lite
 pillow-jxl-plugin
