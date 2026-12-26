@@ -1287,7 +1287,7 @@ class KCCGUI(QObject, KCC_ui.Ui_mainWindow):
         GUI.colorBox.setChecked(profile['ForceColor'])
         if profile['Label'] not in ('KCS', 'KSCS', 'KoLC', 'KoCC'):
             GUI.eraseRainbowBox.setChecked(False)
-        self.changeFormat()
+        self.changeFormat(startup=True)
         if not GUI.webtoonBox.isChecked():
             GUI.qualityBox.setEnabled(profile['PVOptions'])
         GUI.upscaleBox.setChecked(profile['DefaultUpscale'])
@@ -1311,7 +1311,7 @@ class KCCGUI(QObject, KCC_ui.Ui_mainWindow):
         if str(GUI.deviceBox.currentText()) == 'Other':
             self.addMessage(QT_TRANSLATE_NOOP('KCCGUI', '<a href="https://github.com/ciromattia/kcc/wiki/NonKindle-devices">List of supported Non-Kindle devices.</a>'), 'info')
 
-    def changeFormat(self, outputformat=None):
+    def changeFormat(self, outputformat=None, startup=False):
         profile = GUI.profiles[str(GUI.deviceBox.currentText())]
         if outputformat is not None:
             GUI.formatBox.setCurrentIndex(outputformat)
@@ -1334,7 +1334,8 @@ class KCCGUI(QObject, KCC_ui.Ui_mainWindow):
         elif not GUI.webtoonBox.isChecked():
             GUI.chunkSizeCheckBox.setEnabled(True)
         if GUI.formats[str(GUI.formatBox.currentText())]['format'] in ('CBZ', 'FOLDER', 'PDF') and not GUI.webtoonBox.isChecked():
-            self.addMessage(QT_TRANSLATE_NOOP('KCCGUI', "Partially check W/B Margins if you don't want KCC to extend the image margins."), 'info')
+            if not startup:
+                self.addMessage(QT_TRANSLATE_NOOP('KCCGUI', "Partially check W/B Margins if you don't want KCC to extend the image margins."), 'info')
             GUI.borderBox.setCheckState(Qt.CheckState.PartiallyChecked)
             if GUI.formats[str(GUI.formatBox.currentText())]['format'] in ('CBZ', 'PDF'):
                 GUI.mozJpegBox.setCheckState(Qt.CheckState.PartiallyChecked)
