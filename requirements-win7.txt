@@ -9,4 +9,4 @@ natsort
 numpy<=1.23.5
 PyMuPDF<2
 pillow-jxl-plugin<=1.2.8
-pillow-avif-plugin<=1.4.6
+pillow-avif-plugin<=1.6.0
