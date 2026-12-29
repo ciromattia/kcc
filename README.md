@@ -343,7 +343,7 @@ PROCESSING:
 
 OUTPUT SETTINGS:
   -o OUTPUT, --output OUTPUT
-                        Output generated file to specified directory or file
+                        Directory for the generated file. To set the file name, use --filename.
   -t TITLE, --title TITLE
                         Comic title [Default=filename or directory name]
   --filename            Filename without the extension [Default=original filename]

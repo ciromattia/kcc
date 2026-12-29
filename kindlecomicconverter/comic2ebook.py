@@ -1511,7 +1511,7 @@ def makeParser():
                                    " [Default=100MB for webtoon and 400MB for others]")
 
     output_options.add_argument("-o", "--output", action="store", dest="output", default=None,
-                                help="Output generated file to specified directory or file")
+                                help="Directory for the generated file. To set the file name, use --filename.")
     output_options.add_argument("-t", "--title", action="store", dest="title", default="defaulttitle",
                                 help="Comic title [Default=filename or directory name]")
     output_options.add_argument("--filename", action="store", dest="filename", default="",
