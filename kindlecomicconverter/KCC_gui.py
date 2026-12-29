@@ -935,7 +935,12 @@ class KCCGUI(QObject, KCC_ui.Ui_mainWindow):
 
     def openHumble(self):
         # noinspection PyCallByClass
-        QDesktopServices.openUrl(QUrl('https://humblebundleinc.sjv.io/3JaR3A'))
+        referral_links = {
+            'Humble Bundle Books Referral': 'https://humblebundleinc.sjv.io/xL6Zv1',
+            'Humble Bundle Video Games Referral': 'https://humblebundleinc.sjv.io/enVE41',
+            'Mint Mobile Referral: $15 a month for 6 GB': 'https://my.mintmobile.com/refer/Cm3Fg-y',
+        }
+        MW.showDialog.emit(''.join(f'<p><a href={v}>{k}</a></p>' for k, v in referral_links.items()), 'info')
 
     def toggleExpert(self):
         # noinspection PyCallByClass
@@ -1398,6 +1403,8 @@ class KCCGUI(QObject, KCC_ui.Ui_mainWindow):
             message = i18n.tr_arg(message, *args)
         if kind == 'error':
             QMessageBox.critical(MW, self.tr('KCC - Error'), message, QMessageBox.StandardButton.Ok)
+        elif kind == 'info':
+            QMessageBox.information(MW, self.tr('KCC - Info'), message, QMessageBox.StandardButton.Ok)
         elif kind == 'question':
             GUI.versionCheck.setAnswer(QMessageBox.question(MW, self.tr('KCC - Question'), message,
                                                                       QMessageBox.Yes,
