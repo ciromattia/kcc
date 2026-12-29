@@ -564,9 +564,6 @@ class Ui_mainWindow(object):
         self.humbleButton = QPushButton(self.toolWidget)
         self.humbleButton.setObjectName(u"humbleButton")
         self.humbleButton.setMinimumSize(QSize(0, 30))
-        icon7 = QIcon()
-        icon7.addFile(u":/Brand/icons/Humble_H-Red.png", QSize(), QIcon.Mode.Normal, QIcon.State.Off)
-        self.humbleButton.setIcon(icon7)
 
         self.gridLayout_6.addWidget(self.humbleButton, 0, 3, 1, 1)
 
@@ -937,7 +934,7 @@ class Ui_mainWindow(object):
         self.editorButton.setToolTip(QCoreApplication.translate("mainWindow", u"<html><head/><body><p style='white-space:pre'>Shift+Click to edit directory.</p></body></html>", None))
 #endif // QT_CONFIG(tooltip)
         self.editorButton.setText(QCoreApplication.translate("mainWindow", u"Metadata Editor", None))
-        self.humbleButton.setText(QCoreApplication.translate("mainWindow", u"Humble Bundle Referral", None))
+        self.humbleButton.setText(QCoreApplication.translate("mainWindow", u"Referrals", None))
 #if QT_CONFIG(tooltip)
         self.expertButton.setToolTip(QCoreApplication.translate("mainWindow", u"Toggle Easy/Expert Mode", None))
 #endif // QT_CONFIG(tooltip)

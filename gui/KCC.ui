@@ -1135,11 +1135,7 @@ Kind of works on firmwares 5.19.2 (before revert) and 5.19.3+</string>
           </size>
          </property>
          <property name="text">
-          <string>Humble Bundle Referral</string>
-         </property>
-         <property name="icon">
-          <iconset resource="KCC.qrc">
-           <normaloff>:/Brand/icons/Humble_H-Red.png</normaloff>:/Brand/icons/Humble_H-Red.png</iconset>
+          <string>Referrals</string>
          </property>
         </widget>
        </item>
