@@ -61,7 +61,3 @@ jobs:
           push: true
           tags: |
             ${{ steps.meta.outputs.tags }}
-          cache-from: |
-            type=registry,ref=ghcr.io/ciromattia/kcc:cache
-            type=registry,ref=ghcr.io/${{ github.repository_owner }}/kcc:cache
-          cache-to: type=registry,ref=ghcr.io/${{ github.repository_owner }}/kcc:cache,mode=max
