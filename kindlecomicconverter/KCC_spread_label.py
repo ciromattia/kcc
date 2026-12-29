@@ -24,16 +24,17 @@ class LabelSpreadsDialog(QDialog):
         label2 = QLabel()
         self.label = label
         self.label2 = label2
+        self.is_spread = False
         layout.addWidget(label)
         layout.addWidget(label2)
-        label2.setText("not a spread")
+        self._show_spread(self.index)
 
         help_text = [
-            "Use arrows to change index.",
-            "Use space bar to confirm spreads.",
-            "Use spread shift option to offset by 1.",
-            "Use enter key to confirm all spreads."
-            "Close window to cancel."
+            self.tr("Use arrows to change index."),
+            self.tr("Use space bar to confirm spreads."),
+            self.tr("Use spread shift option to offset by 1."),
+            self.tr("Use enter key to confirm all spreads."),
+            self.tr("Close window to cancel.")
         ]
         buttonLabel = QLabel('\n'.join(help_text))
         layout.addWidget(buttonLabel)
@@ -51,6 +52,15 @@ class LabelSpreadsDialog(QDialog):
         # label2.setPixmap(pixmap2)
         #label2.setScaledContents(True)
         #self.resize(pixmap2.width(), pixmap2.height())
+
+    def _show_spread(self, index):
+        # The displayed words are translated. Space bar reads this flag, so a
+        # translation cannot change what it does (#1476).
+        self.is_spread = self.index2page[index] in self.spreads
+        if self.is_spread:
+            self.label2.setText(self.tr("spread"))
+        else:
+            self.label2.setText(self.tr("not a spread"))
     
     def keyReleaseEvent(self, event):
         # t = 20
@@ -58,32 +68,26 @@ class LabelSpreadsDialog(QDialog):
         if isinstance(event, QKeyEvent):
             if event.key() == Qt.Key.Key_Left:
                 self.index = max(0, self.index - 1)
-                if self.index2page[self.index] in self.spreads:
-                    self.label2.setText('spread')
-                else:
-                    self.label2.setText('not a spread')
+                self._show_spread(self.index)
                 pixmap = QPixmap(self.images[self.index]).scaledToHeight(self.available_height * 0.9)
                 self.label.setPixmap(pixmap)
                 # pixmap2 = QPixmap(images[self.index]).scaledToHeight(self.frameGeometry().height() - t - b - t - b)
                 # self.label2.setPixmap(pixmap2)
             elif event.key() == Qt.Key.Key_Right:
                 self.index = min(self.index + 1, len(self.images) - 1)
-                if self.index2page[self.index] in self.spreads:
-                    self.label2.setText('spread')
-                else:
-                    self.label2.setText('not a spread')
+                self._show_spread(self.index)
                 
                 pixmap = QPixmap(self.images[self.index]).scaledToHeight(self.available_height * 0.9)
                 self.label.setPixmap(pixmap)
                 # pixmap2 = QPixmap(images[self.index]).scaledToHeight(self.frameGeometry().height() - t - b - t - b)
                 # self.label2.setPixmap(pixmap2)
             elif event.key() == Qt.Key.Key_Space:
-                if self.label2.text() == "not a spread":
-                    self.spreads.append(os.path.basename(self.images[self.index]))
-                    self.label2.setText('spread')
+                page = os.path.basename(self.images[self.index])
+                if self.is_spread:
+                    self.spreads.remove(page)
                 else:
-                    self.spreads.remove(os.path.basename(self.images[self.index]))
-                    self.label2.setText('not a spread')
+                    self.spreads.append(page)
+                self._show_spread(self.index)
             elif event.key() == Qt.Key.Key_Return or event.key() == Qt.Key.Key_Enter:
                 self.accept()
             else:
