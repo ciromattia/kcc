@@ -153,12 +153,25 @@ def buildHTML(path, imgfile, imgfilepath, imgfile2=None):
                   "<body style=\"" + additionalStyle + "\">\n",
                   "<div style=\"text-align:center;\">\n",
     ])
+    top_style = ""
+    bottom_style = 'style="top: 1920px"'
     if options.iskindle:
         # this display none div fixes formatting issues with virtual panel mode, for some reason
         f.write('<div style="display:none;">.</div>\n')
-    f.write(f'<img width="{imgsize[0]}" height="{imgsize[1]}" src="{"../" * backref}Images/{postfix}{imgfile}"/>\n')
+
+        if imgsizeframe[0] < deviceres[0] and imgsizeframe[1] < deviceres[1]:
+            pass
+        elif imgsizeframe[0] < deviceres[0]:
+            pass
+        elif imgsizeframe[1] < deviceres[1]:
+            top_margin = (deviceres[1] - imgsizeframe[1]) // 2
+            top_style = f'style="top: {top_margin}px"'
+            bottom_style = f'style="top: {top_margin + 1920}px"'
+        else:
+            pass
+    f.write(f'<img {top_style} width="{imgsize[0]}" height="{imgsize[1]}" src="{"../" * backref}Images/{postfix}{imgfile}"/>\n')
     if imgfile2:
-        f.write(f'<img style="top: 1920px" width="{imgsize2[0]}" height="{imgsize2[1]}" src="{"../" * backref}Images/{postfix}{imgfile2}"/>\n')
+        f.write(f'<img {bottom_style} width="{imgsize2[0]}" height="{imgsize2[1]}" src="{"../" * backref}Images/{postfix}{imgfile2}"/>\n')
     f.write("</div>\n")
     if options.iskindle and options.panelview:
         if options.autoscale:
