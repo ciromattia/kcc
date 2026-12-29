@@ -801,6 +801,8 @@ class KCCGUI(QObject, KCC_ui.Ui_mainWindow):
             # Make sure that we don't consider any system message as job to do
             if GUI.jobList.item(i).icon().isNull():
                 currentJobs.append(str(GUI.jobList.item(i).text()))
+        if not currentJobs:
+            QDesktopServices.openUrl(QUrl('https://youtu.be/kfIX67f7Aqk?si=9tYdCp6TkP1c8Eo-'))
         for job in currentJobs:
             images = []
             spreads = []
