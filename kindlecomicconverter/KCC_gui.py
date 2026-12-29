@@ -267,13 +267,15 @@ class VersionThread(QThread):
                         icon = 'fanatical'
                     if category == 'kofi':
                         icon = 'kofi'
+                    if payload.get('icon'):
+                        icon = payload.get('icon')
+                    title = payload.get('title')
                     message = f"{payload.get('name')}"
                     link = payload.get('link')
-                    if link:
-                        for allowed_link in link_allowlist:
-                            if link.startswith(allowed_link):
-                                message = '<a href="{}"><b>{}</b></a>'.format(payload.get('link'), payload.get('name'))
-                                break
+                    if title and link:
+                        message = f'<a href="{link}"><b>{title}:</b></a> {message}'
+                    elif link:
+                        message = '<a href="{}"><b>{}</b></a>'.format(payload.get('link'), payload.get('name'))
                     if payload.get('showDeadline'):
                         message += f': {time_left}'
                     if category == 'humbleBundles':
@@ -1354,7 +1356,10 @@ class KCCGUI(QObject, KCC_ui.Ui_mainWindow):
         if args:
             translated = i18n.tr_arg(translated, *args)
         if icon != '':
-            icon = getattr(self.icons, icon)
+            try:
+                icon = getattr(self.icons, icon)
+            except Exception:
+                icon = getattr(self.icons, 'info')
             item = QListWidgetItem(icon, '   ' + self.stripTags(translated))
         else:
             item = QListWidgetItem('   ' + self.stripTags(translated))
