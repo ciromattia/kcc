@@ -802,10 +802,11 @@ class KCCGUI(QObject, KCC_ui.Ui_mainWindow):
             if GUI.jobList.item(i).icon().isNull():
                 currentJobs.append(str(GUI.jobList.item(i).text()))
         if not currentJobs:
+            video_text = self.tr('YouTube Video tutorial')
             messages = [
-                self.tr('You must add at least 1 file to use label spreads feature'),
-                self.tr('It may be a good idea to practice with a single file first'),
-                self.tr('<a href="https://youtu.be/kfIX67f7Aqk?si=9tYdCp6TkP1c8Eo-">YouTube Video tutorial</a>'),
+                self.tr('You must add at least 1 file to use label spreads feature.'),
+                self.tr('It may be a good idea to practice with a single file first.'),
+                f'<a href="https://youtu.be/kfIX67f7Aqk?si=9tYdCp6TkP1c8Eo-">{video_text}</a>',
             ]
             messages = "".join([f"<p>{m}</p>" for m in messages])
             MW.showDialog.emit(messages, 'info')
