@@ -278,6 +278,14 @@ sudo apt-get install python3 p7zip-full python3-pil python3-psutil python3-slugi
 
 ### Standalone `kcc-c2e.py` usage:
 
+With `-f EPUB --chapters-from-filenames`, a flat image folder or comic archive can
+generate a table of contents from chapter markers like `c001` and `c0123` in file
+names (for example, `manga_c001_p012.jpg` or `c001p012.jpg`). A new chapter starts
+when the marker changes in the existing reading order; for example, `c001`
+creates a "Chapter 1" entry. Unmarked or ambiguous names don't start chapters. ComicInfo.xml bookmarks and chapter folders still
+take precedence. Filename chapters are not used in Webtoon mode, file fusion,
+batch splitting, or with spread-editor edits.
+
 ```
 usage: kcc-c2e [options] [input]
 
@@ -351,6 +359,8 @@ OUTPUT SETTINGS:
   --keepcomicinfo       Keep any original ComicInfo.xml files [Default=0]
   -a AUTHOR, --author AUTHOR
                         Author name [Default=KCC]
+  --chapters-from-filenames
+                        Make an EPUB table of contents from cNNN/cNNNN markers in flat image collections
   --language            EPUB language [Default=en-US]
   -f FORMAT, --format FORMAT
                         Output format (Available options: Auto, MOBI, EPUB, CBZ, PDF, KFX, MOBI+EPUB) [Default=Auto]
