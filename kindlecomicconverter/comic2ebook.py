@@ -1168,7 +1168,7 @@ def getMetadata(path, originalpath):
         except Exception:
             os.remove(xmlPath)
             return
-        if options.metadatatitle == 2:
+        if options.metadatatitle == 2 and xml.data['Title']:
             options.title = xml.data['Title']
         elif defaultTitle:
             if xml.data['Series']:
