@@ -1612,6 +1612,8 @@ class KCCGUI(QObject, KCC_ui.Ui_mainWindow):
             settings_key += '-legacy'
         elif Version(qVersion()) >= Version('6.12.0'):
             settings_key += '-qt6.12'
+        if os.environ.get('APPIMAGE'):
+            settings_key += '-appimage'
         self.settings = QSettings('ciromattia', settings_key)
         self.language = str(self.settings.value('language', i18n.DEFAULT_LANGUAGE))
         self.language = i18n.apply_language(self.language)
