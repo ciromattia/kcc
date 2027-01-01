@@ -1,6 +1,6 @@
 # STAGE 1: BUILDER
 # Contains all build tools and dev dependencies, will be discarded
-FROM python:3.14-slim AS builder
+FROM python:3.15-slim AS builder
 
 # Install system dependencies
 RUN set -x && \
@@ -25,7 +25,7 @@ RUN \
 
 # STAGE 2: FINAL
 # Clean, small and secure image with only runtime dependencies
-FROM python:3.14-slim
+FROM python:3.15-slim
 
 # Install runtime dependencies only
 RUN \
