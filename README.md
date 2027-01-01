@@ -16,7 +16,7 @@ Pages display in fullscreen without margins,
 with proper fixed layout support.
 KCC runs on Windows, macOS, and Linux.
 
-Just add your files, hit convert, and then usb transfer them to your device's documents folder like in this video demo:
+Just add your files, hit convert, and then usb transfer them to your device's documents folder like in this video demo. (Download link further down):
 
 https://github.com/user-attachments/assets/da73d625-e082-482d-91a4-ae4765e96fd7
 
