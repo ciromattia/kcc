@@ -16,7 +16,13 @@ Pages display in fullscreen without margins,
 with proper fixed layout support.
 KCC runs on Windows, macOS, and Linux.
 
-It has been in continuous development since 2012 and is code signed on both Windows and macOS.
+Just add your files, hit convert, and then usb transfer them to your device's documents folder like in this video demo:
+
+https://github.com/user-attachments/assets/da73d625-e082-482d-91a4-ae4765e96fd7
+
+Then all your usb loaded comic files will show up next to all your normal books in your ereader library!
+
+KCC has been in continuous development since 2012 and is code signed on both Windows and macOS.
 
 Supported input formats include JPG/PNG image files in folders, archives like CBZ/EPUB, or PDF.
 
@@ -72,12 +78,6 @@ There are a lot of options, but most people only care about the ones checked abo
 Hover over each option to see details in a tooltip.
 
 NOTE: some checkboxes can have a half-check marks.
-
-Then all your usb loaded comic files will show up next to all your normal books in your ereader library!
-
-Here's a quick video demo of how the process works (using expert mode):
-
-https://github.com/user-attachments/assets/da73d625-e082-482d-91a4-ae4765e96fd7
 
 The final result looks incredible on my 10" Kindle Scribe: https://www.youtube.com/watch?v=2CIHW2N9Enc
 
