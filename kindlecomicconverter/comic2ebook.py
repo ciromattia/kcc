@@ -1912,7 +1912,7 @@ def makeBook(source, fusion_cover_path=None, qtgui=None, job_progress=''):
     print(f"{job_progress}Preparing source images...")
     path = getWorkFolder(source, options)
     print(f"{job_progress}Checking images...")
-    _, ext = os.path.splitext(source)
+    _, source_ext = os.path.splitext(source)
 
     if options.lightnovel:
         for root, _, files in os.walk(os.path.join(path, 'OEBPS', 'Images')):
@@ -1933,9 +1933,9 @@ def makeBook(source, fusion_cover_path=None, qtgui=None, job_progress=''):
                         if img.size[0] > x or img.size[1] > y:
                             img = ImageOps.contain(img, (x, y))
                             img.save(os.path.join(root, file), quality=options.jpegquality)
-        if ext != '.epub':
-            ext = '.cbz'
-        output_file = getOutputFilename(source, options.output, ext, '')
+        if source_ext != '.epub':
+            source_ext = '.cbz'
+        output_file = getOutputFilename(source, options.output, source_ext, '')
         makeZIP(output_file, os.path.join(path, 'OEBPS', 'Images'), job_progress)
         rmtree(path, True)
         
@@ -1979,7 +1979,7 @@ def makeBook(source, fusion_cover_path=None, qtgui=None, job_progress=''):
     source_path = Path(source)
     options.customcover = False
     if source_path.parent.joinpath('Covers').is_dir():
-        series = os_sorted(filter(lambda s: s.endswith(ext) and '_kcc' not in s, os.listdir(source_path.parent)))
+        series = os_sorted(filter(lambda s: s.endswith(source_ext) and '_kcc' not in s, os.listdir(source_path.parent)))
         source_index = series.index(os.path.basename(source))
         covers = os.listdir(source_path.parent.joinpath('Covers'))
         filtered_covers = []
