@@ -51,20 +51,21 @@ class MetadataParser:
         if self.rawdata:
             self.parseXML()
 
+    def getValue(self, field):
+        nodes = self.rawdata.getElementsByTagName(field)
+        if nodes and nodes[0].firstChild:
+            return nodes[0].firstChild.nodeValue
+        return ''
+
     def parseXML(self):
-        if len(self.rawdata.getElementsByTagName('Series')) != 0:
-            self.data['Series'] = unescape(self.rawdata.getElementsByTagName('Series')[0].firstChild.nodeValue)
-        if len(self.rawdata.getElementsByTagName('Volume')) != 0:
-            self.data['Volume'] = self.rawdata.getElementsByTagName('Volume')[0].firstChild.nodeValue
-        if len(self.rawdata.getElementsByTagName('Number')) != 0:
-            self.data['Number'] = self.rawdata.getElementsByTagName('Number')[0].firstChild.nodeValue
-        if len(self.rawdata.getElementsByTagName('Summary')) != 0:
-            self.data['Summary'] = unescape(self.rawdata.getElementsByTagName('Summary')[0].firstChild.nodeValue)
-        if len(self.rawdata.getElementsByTagName('Title')) != 0:
-            self.data['Title'] = unescape(self.rawdata.getElementsByTagName('Title')[0].firstChild.nodeValue)
+        self.data['Series'] = unescape(self.getValue('Series'))
+        self.data['Volume'] = self.getValue('Volume')
+        self.data['Number'] = self.getValue('Number')
+        self.data['Summary'] = unescape(self.getValue('Summary'))
+        self.data['Title'] = unescape(self.getValue('Title'))
         for field in ['Writer', 'Penciller', 'Inker', 'Colorist']:
-            if len(self.rawdata.getElementsByTagName(field)) != 0:
-                for person in self.rawdata.getElementsByTagName(field)[0].firstChild.nodeValue.split(', '):
+            if self.getValue(field):
+                for person in self.getValue(field).split(', '):
                     self.data[field + 's'].append(unescape(person))
             self.data[field + 's'] = list(set(self.data[field + 's']))
             self.data[field + 's'].sort()
@@ -84,8 +85,10 @@ class MetadataParser:
                         ['Title', self.data['Title']]):
                 if self.rawdata.getElementsByTagName(row[0]):
                     node = self.rawdata.getElementsByTagName(row[0])[0]
-                    if row[1]:
+                    if row[1] and node.firstChild:
                         node.firstChild.replaceWholeText(row[1])
+                    elif row[1]:
+                        node.appendChild(self.rawdata.createTextNode(row[1]))
                     else:
                         root.removeChild(node)
                 elif row[1]:
