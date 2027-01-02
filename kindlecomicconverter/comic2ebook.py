@@ -1575,6 +1575,8 @@ def makeParser():
                                     help="Resize images smaller than device's resolution")
     processing_options.add_argument("-s", "--stretch", action="store_true", dest="stretch", default=False,
                                     help="Stretch images to device's resolution")
+    processing_options.add_argument("--pad", action="store_true", dest="pad", default=False,
+                                    help="Pad EPUB and MOBI images to the device canvas, keeping aspect ratio")
     processing_options.add_argument("-r", "--splitter", type=int, dest="splitter", default="0",
                                     help="Double page parsing mode. 0: Split 1: Rotate 2: Both [Default=0]")
     processing_options.add_argument("-g", "--gamma", type=float, dest="gamma", default="0.0",
