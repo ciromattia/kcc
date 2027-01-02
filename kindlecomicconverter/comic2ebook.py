@@ -74,6 +74,13 @@ KF7_KINDLES = ('K1', 'K2', 'K34', 'KDX')
 # https://www.mobileread.com/forums/showpost.php?p=4213802&postcount=4
 KOBO_TOUCH_DRIVER_REGEX = re.compile(r'[\/\\\?%\*:;\|\"\'><\$!]')
 
+EPUB_FORMAT = 'EPUB'
+SINGLE_PAGE_SUFFIX = '-kcc-x'
+MERGED_SPREAD_SUFFIX = '-merged'
+SKIP_COVER_PAGE = '--skip-cover-page'
+STORE_TRUE = 'store_true'
+
+
 def main(argv=None):
     global options
     parser = makeParser()
@@ -1545,6 +1552,8 @@ def makeParser():
     output_options.add_argument("-f", "--format", action="store", dest="format", default="Auto",
                                 help="Output format (Available options: Auto, MOBI, EPUB, CBZ, KFX, MOBI+EPUB, PDF) "
                                      "[Default=Auto]")
+    output_options.add_argument(SKIP_COVER_PAGE, action=STORE_TRUE,
+                                help="EPUB: omit the automatic cover page when its folder has other pages")
     output_options.add_argument("--nokepub", action="store_true", dest="noKepub", default=False,
                                 help="If format is EPUB, output file with '.epub' extension rather than '.kepub.epub'")
     output_options.add_argument("-b", "--batchsplit", type=int, dest="batchsplit", default="0",
@@ -1898,6 +1907,21 @@ def makeFusion(sources: List[str], qtgui=None):
     return str(fusion_path), fusion_cover_path
 
 
+def omitCoverPage(cover, options):
+    source = Path(cover.source)
+    if source.stem.endswith(MERGED_SPREAD_SUFFIX):
+        return
+    page_stem = source.stem if options.noprocessing else source.stem + SINGLE_PAGE_SUFFIX
+    pages = [page for page in source.parent.iterdir() if page.suffix.lower() in IMAGE_TYPES and page.is_file()]
+    if len(pages) <= 1:
+        return
+    for page in pages:
+        if page.stem == page_stem:
+            page.unlink()
+            options.comicinfo_chapters = [(index - 1, title) for index, title in options.comicinfo_chapters if index > 0]
+            return
+
+
 def makeBook(source, fusion_cover_path=None, qtgui=None, job_progress=''):
     start = perf_counter()
     global GUI
@@ -2047,6 +2071,9 @@ def makeBook(source, fusion_cover_path=None, qtgui=None, job_progress=''):
         imgDirectoryProcessing(os.path.join(path, "OEBPS", "Images"), job_progress)
     if GUI:
         GUI.progressBarTick.emit('1')
+    if (options.skip_cover_page and options.format == EPUB_FORMAT and not options.kfx
+            and cover and not options.customcover):
+        omitCoverPage(cover, options)
     if options.batchsplit > 0 or options.targetsize:
         tomes = chunk_directory(path)
     else:
